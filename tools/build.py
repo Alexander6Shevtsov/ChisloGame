@@ -27,5 +27,5 @@ DESTINATION.mkdir(exist_ok=True)
 for asset in assets:
     shutil.copyfile(ROOT / asset, DESTINATION / asset)
 (DESTINATION / '.nojekyll').touch()
-(DESTINATION / 'build-info.json').write_text(json.dumps({'version':'1.5','revision':revision,'questions':len(records),'modes':{'mixed':len(records), **{mode:sum(record['mode'] == mode for record in records) for mode in ('nostalgia','modern','general')}}}, indent=2)+'\n')
+(DESTINATION / 'build-info.json').write_text(json.dumps({'version':'1.6','revision':revision,'questions':len(records),'modes':{'mixed':len(records), **{mode:sum(record['mode'] == mode for record in records) for mode in ('nostalgia','modern','kids','general')}}}, indent=2)+'\n')
 print(f'Сайт собран: {len(records)} вопросов, ревизия {revision}')

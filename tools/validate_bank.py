@@ -17,7 +17,7 @@ BASE_HASH = '552342df50202b9319cb82714e8c5fee6700387c3200250138438e7d52b87dfa'
 REQUIRED = {'id', 'category', 'question', 'answer', 'unit', 'fact'}
 EXTRA = {'source', 'sourceUrl', 'verifiedAt', 'factKey'}
 MODE_START = 312
-QUESTION_MODES = {'general', 'nostalgia', 'modern'}
+QUESTION_MODES = {'general', 'nostalgia', 'modern', 'kids'}
 
 
 def digest(records):
@@ -45,7 +45,7 @@ def validate(records, previous=None):
         if index < MODE_START and 'mode' in record:
             raise ValueError(f'{identifier}: режим старой карточки определяется отдельной разметкой')
         if index >= MODE_START and (not isinstance(record.get('mode'), str) or record['mode'] not in QUESTION_MODES):
-            raise ValueError(f'{identifier}: обязательное поле mode: general, nostalgia или modern')
+            raise ValueError(f'{identifier}: обязательное поле mode: general, nostalgia, modern или kids')
         if record['id'] != identifier:
             raise ValueError(f'{identifier}: нарушена последовательность ID')
         for field in REQUIRED - {'answer'}:

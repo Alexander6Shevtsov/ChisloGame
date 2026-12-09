@@ -19,6 +19,8 @@ class BankTests(unittest.TestCase):
         self.assertEqual({record['id'] for record in resolved}, {record['id'] for record in BANK})
         self.assertGreater(sum(record['mode'] == 'nostalgia' for record in resolved), 0)
         self.assertGreater(sum(record['mode'] == 'modern' for record in resolved), 0)
+        self.assertGreaterEqual(sum(record['mode'] == 'kids' for record in resolved), 50)
+        self.assertEqual(resolve_modes(BANK + [dict(NEW, mode='kids')], mapping)[-1]['mode'], 'kids')
         self.assertEqual(resolve_modes(BANK + [dict(NEW, mode='modern')], mapping)[-1]['mode'], 'modern')
         with self.assertRaises(ValueError):
             resolve_modes(BANK, {'q999999': 'modern'})
@@ -30,6 +32,8 @@ class BankTests(unittest.TestCase):
         for mode in ('mixed', 'other', ['modern']):
             with self.assertRaises(ValueError):
                 validate(BANK + [dict(NEW, mode=mode)], BANK)
+    def test_accept_new_kids_card(self):
+        validate(BANK + [dict(NEW, mode="kids")], BANK)
     def test_existing(self):
         validate(BANK)
     def test_append(self):

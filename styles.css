@@ -219,3 +219,19 @@
     .mode-check { flex:0 0 22px; height:22px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--border); color:transparent; font-weight:800; }
     .game-mode-choice.is-active .mode-check { color:#111526; background:var(--accent); border-color:var(--accent); }
     .game-mode-choice.is-active .mode-copy strong { color:var(--accent); }
+
+    .winner-entry { display:flex; gap:7px; min-width:0; align-items:stretch; }
+    .winner-entry .winner-button { flex:1; min-width:0; }
+    .winner-entry .winner-button strong { max-width:100%; }
+    .exact-button { flex-shrink:0; min-width:52px; padding:8px; border:1px solid var(--border); border-radius:14px; background:#252c42; color:var(--text-primary); font-size:13px; font-weight:850; }
+    .exact-button.is-exact { background:var(--accent); color:#161e0b; border-color:var(--accent); }
+    .exact-button:disabled { opacity:.38; }
+    .streak-banner { display:flex; align-items:center; gap:12px; margin:14px 0; padding:14px 16px; border:1px solid rgba(255,183,122,.55); background:rgba(255,183,122,.10); border-radius:16px; text-align:left; animation:streak-arrival .48s ease-out both; }
+    .streak-banner > span { font-size:30px; }
+    .streak-banner strong { color:var(--accent-orange); font-size:16px; }
+    .streak-banner p { margin:3px 0 0; overflow-wrap:anywhere; color:var(--text-primary); font-size:14px; }
+    @keyframes streak-arrival { from { opacity:0; transform:scale(.94); } to { opacity:1; transform:scale(1); } }
+    @media (prefers-reduced-motion:reduce) { .streak-banner { animation:none; } }
+    @media (max-width:480px) { .winner-entry .winner-button { gap:8px; padding:10px; } .winner-entry .winner-button .selection-indicator { width:20px; height:20px; } .exact-button { min-width:48px; padding:6px; } }
+    .winner-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); }
+    @media (max-width:620px) { .winner-grid { grid-template-columns:1fr; } }

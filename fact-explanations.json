@@ -322,5 +322,269 @@
     "source": "Университет Флориды, UF/IFAS",
     "sourceUrl": "https://ask.ifas.ufl.edu/publication/4H419.pdf#page=9",
     "verifiedAt": "2026-12-09"
+  },
+  "q0055": {
+    "fact": "Намочив крылья, медоносная пчела не может сразу взлететь, зато может грести ими по поверхности воды. Крылья толкают воду назад, как вёсла.",
+    "source": "Caltech / PNAS",
+    "sourceUrl": "https://authors.library.caltech.edu/records/7f3r8-4ak10",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0056": {
+    "fact": "У страуса самые большие глаза среди птиц. Длинные ресницы помогают защищать их от пыли и песка.",
+    "source": "Смитсоновский национальный зоопарк",
+    "sourceUrl": "https://nationalzoo.si.edu/animals/ostrich",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0057": {
+    "fact": "У каждого жирафа свой рисунок пятен, как у человека свой отпечаток пальца. Исследователи узнают отдельных жирафов по фотографиям, не ловя их.",
+    "source": "Giraffe Conservation Foundation",
+    "sourceUrl": "https://giraffeconservation.org/programs/giraffespotter-wildbook-for-giraffe/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0058": {
+    "fact": "Корова возвращает траву в рот и пережёвывает её ещё раз. Мелкие кусочки проще переработать микробам, которые помогают корове получать энергию из корма.",
+    "source": "University of Minnesota Extension",
+    "sourceUrl": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/the-ruminant-digestive-system",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0059": {
+    "fact": "Влажная кожа помогает лягушкам дышать: через неё проходят газы. У многих видов на животе есть особый участок кожи, через который они впитывают воду.",
+    "source": "Американский музей естественной истории",
+    "sourceUrl": "https://www.amnh.org/exhibitions/frogs-a-chorus-of-colors/a-frog-s-life/thin-skin",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0060": {
+    "fact": "Чтобы согреться, императорские пингвины сбиваются в плотную группу. Птицы перемещаются внутри неё, поэтому на холодном краю по очереди оказываются разные пингвины.",
+    "source": "British Antarctic Survey",
+    "sourceUrl": "https://www.bas.ac.uk/wp-content/uploads/2015/05/Public-information-leaflet_PENGUINS_2017.pdf#page=14",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0061": {
+    "fact": "Странствующий альбатрос набирает энергию от ветра, повторяя подъёмы, спуски и развороты. Так он может подолгу лететь, не махая крыльями.",
+    "source": "Journal of Experimental Biology",
+    "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/24172888/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0062": {
+    "fact": "Границы территории обозначают рёвом не только львы, но и львицы. На открытой местности этот рёв можно услышать за несколько километров.",
+    "source": "Смитсоновский национальный зоопарк",
+    "sourceUrl": "https://nationalzoo.si.edu/animals/lion",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0063": {
+    "fact": "Самка кенгуру может одновременно кормить детёныша, который уже выходит из сумки, и новорождённого. Для них она вырабатывает молоко двух разных типов.",
+    "source": "Зоопарк Сан-Диего",
+    "sourceUrl": "https://animals.sandiegozoo.org/animals/kangaroo-and-wallaby",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0064": {
+    "fact": "Мех белого медведя только кажется белым: отдельные волоски прозрачны. Их полая сердцевина рассеивает и отражает свет.",
+    "source": "Polar Bears International",
+    "sourceUrl": "https://polarbearsinternational.org/polar-bears/polar-bear-facts/adaptations-characteristics/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0065": {
+    "fact": "Даже когда человек перестаёт расти, его скелет продолжает обновляться: организм убирает небольшие участки старой костной ткани и строит на их месте новые.",
+    "source": "Главный санитарный врач США, доклад о здоровье костей",
+    "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK45504/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0066": {
+    "fact": "Зубы мудрости получили своё название не за особую функцию. Они обычно прорезываются позже остальных, когда человек взрослеет.",
+    "source": "Американская стоматологическая ассоциация",
+    "sourceUrl": "https://www.mouthhealthy.org/all-topics-a-z/wisdom-teeth/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0067": {
+    "fact": "Молочный зуб удерживает место для будущего постоянного. Если он выпадает слишком рано, соседние зубы могут занять освободившееся место.",
+    "source": "Американская стоматологическая ассоциация",
+    "sourceUrl": "https://www.mouthhealthy.org/all-topics-a-z/space-maintainers",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0068": {
+    "fact": "Нижние рёбра называют плавающими: спереди они не соединяются с грудиной, а заканчиваются в мышцах живота.",
+    "source": "Cleveland Clinic",
+    "sourceUrl": "https://my.clevelandclinic.org/health/body/rib-cage",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0069": {
+    "fact": "В сердце есть клапаны, похожие на дверцы с односторонним движением. Они открываются и закрываются в такт сокращениям, направляя кровь вперёд.",
+    "source": "NHLBI / NIH",
+    "sourceUrl": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0070": {
+    "fact": "У сердца есть собственный водитель ритма: группа клеток в правом предсердии посылает электрический сигнал, с которого начинается удар.",
+    "source": "NHLBI / NIH",
+    "sourceUrl": "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0071": {
+    "fact": "Жидкая часть крови, плазма, сама по себе бледно-жёлтая, а не красная. В ней есть вода, соли и белки.",
+    "source": "Американский Красный Крест",
+    "sourceUrl": "https://www.redcrossblood.org/local-homepage/news/article/benefits-of-plasma-donation-.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0072": {
+    "fact": "Когда ты тянешься за чашкой, мозжечок помогает мышцам включаться в нужный момент. Благодаря этому рука движется плавно, а не рывками.",
+    "source": "MedlinePlus / Национальная медицинская библиотека США",
+    "sourceUrl": "https://medlineplus.gov/ency/imagepages/18008.htm",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0073": {
+    "fact": "Необычайно длинная шея жирафа появилась прежде всего за счёт удлинения самих позвонков. Она помогает дотягиваться до листьев высоких акаций.",
+    "source": "Техасский университет в Остине, DigiMorph",
+    "sourceUrl": "https://digimorph.geo.utexas.edu/specimens/Giraffa_camelopardalis/skull/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0074": {
+    "fact": "Если распрямить всю ДНК из одной клетки с ядром, получилась бы нить длиной почти два метра. В ядре она компактно намотана на белки, словно на катушки.",
+    "source": "Национальный институт исследований генома человека США",
+    "sourceUrl": "https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0075": {
+    "fact": "На концах хромосом есть защитные участки ДНК, теломеры. Они помогают концам не повреждаться и не запутываться, примерно как наконечники на шнурках.",
+    "source": "Национальный институт исследований генома человека США",
+    "sourceUrl": "https://www.genome.gov/genetics-glossary/Telomere",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0076": {
+    "fact": "Левое лёгкое немного меньше правого, потому что часть пространства слева в грудной клетке занимает сердце.",
+    "source": "NHLBI / NIH",
+    "sourceUrl": "https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0077": {
+    "fact": "На вдохе диафрагма опускается, а мышцы между рёбрами приподнимают грудную клетку. Внутри становится больше места, и лёгкие расширяются.",
+    "source": "NHLBI / NIH",
+    "sourceUrl": "https://www.nhlbi.nih.gov/health/lungs/breathing-benefits",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0078": {
+    "fact": "Несколько десятков волос в день могут выпадать даже у человека без облысения. Волосы постоянно сменяют друг друга: старые выпадают, а новые растут.",
+    "source": "Американская академия дерматологии",
+    "sourceUrl": "https://www.aad.org/public/diseases/hair-loss/causes/fall-out",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0079": {
+    "fact": "Кутикула у основания ногтя служит барьером для микробов. Когда её срезают, бактериям проще проникнуть в кожу вокруг ногтя.",
+    "source": "Американская академия дерматологии",
+    "sourceUrl": "https://www.aad.org/public/everyday-care/nail-care-secrets/basics/pedicures/reduce-artificial-nail-damage",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0080": {
+    "fact": "Фаза активного роста волоса на голове может длиться несколько лет, прежде чем он перейдёт в фазу покоя. Долгий период роста позволяет волосам отрастать такими длинными.",
+    "source": "DermNet",
+    "sourceUrl": "https://dermnetnz.org/topics/hair-shedding",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0081": {
+    "fact": "Испаряющийся пот охлаждает кожу. Похожий эффект замечают метеорологи: испаряющиеся дождевые капли охлаждают окружающий воздух.",
+    "source": "Министерство энергетики США",
+    "sourceUrl": "https://www.energy.gov/science/articles/clouds-computers-and-coming-storms",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0082": {
+    "fact": "Скелетные мышцы составляют примерно треть массы тела. К костям они крепятся сухожилиями, которые передают усилие мышц.",
+    "source": "Cleveland Clinic",
+    "sourceUrl": "https://my.clevelandclinic.org/health/body/21787-skeletal-muscle",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0083": {
+    "fact": "Проходя по мелким сосудам, красные клетки крови многократно меняют форму. Гибкость позволяет им переносить такие деформации.",
+    "source": "Park и соавторы, PNAS",
+    "sourceUrl": "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/5/1519/files/2025/04/2010_PNAS_Park_et_al_RBC_ATP-all.pdf#page=2",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0084": {
+    "fact": "В ранних версиях прочитанной последовательности генома оставались пробелы. Первую последовательность человеческого генома без таких пробелов исследователи представили лишь в 2022 году.",
+    "source": "Национальный институт исследований генома человека США",
+    "sourceUrl": "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0085": {
+    "fact": "Марсоход Perseverance записал ветер своими микрофонами. По записям учёные выяснили, что в атмосфере Марса звук распространяется медленнее, чем на Земле.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/mission/mars-2020-perseverance/science-highlights/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0086": {
+    "fact": "Земля вращается не с постоянной скоростью. Чтобы время UTC не слишком расходилось с вращением планеты, в некоторые сутки к нему добавляли дополнительную секунду.",
+    "source": "NIST",
+    "sourceUrl": "https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0087": {
+    "fact": "Морской «узел» напоминает о старом способе измерять скорость судна. За корму бросали деревянную дощечку с верёвкой и считали, сколько узлов на верёвке успевало размотаться за отмеренное время.",
+    "source": "NOAA National Ocean Service",
+    "sourceUrl": "https://oceanservice.noaa.gov/facts/nautical-mile-knot.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0088": {
+    "fact": "До международного соглашения 1959 года длина дюйма в разных странах немного различалась. У британцев, например, меру выводили из эталонной линейки ярда.",
+    "source": "NIST",
+    "sourceUrl": "https://emtoolbox.nist.gov/Faq/Faq.asp",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0089": {
+    "fact": "У американских геодезистов долго был свой фут, немного длиннее международного. США вывели эту отдельную единицу из употребления для новых измерений в 2023 году.",
+    "source": "NIST",
+    "sourceUrl": "https://www.nist.gov/news-events/news/2023/01/new-years-eve-2023-marked-retirement-us-survey-foot",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0090": {
+    "fact": "Гектар официально приняли как меру площади земли ещё в XIX веке. Он не входит в СИ, но применяется наряду с её единицами.",
+    "source": "Международное бюро мер и весов, брошюра СИ",
+    "sourceUrl": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0#page=31",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0091": {
+    "fact": "Кельвин когда-то определяли по состоянию воды, при котором лёд, жидкость и пар могут существовать вместе. Это состояние до сих пор используют для калибровки термометров.",
+    "source": "NIST",
+    "sourceUrl": "https://www.nist.gov/si-redefinition/kelvin/kelvin-present-realization",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0092": {
+    "fact": "Лазер может не только нагревать: физики используют его и для охлаждения атомов почти до предельно низкой температуры. Такой метод помогает создавать атомные часы.",
+    "source": "NIST",
+    "sourceUrl": "https://www.nist.gov/blogs/taking-measure/how-low-can-temperature-go-lord-kelvin-and-science-absolute-zero",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0093": {
+    "fact": "У экватора притяжение слабее, чем у полюсов. Земля немного сплюснута, и на экваторе её поверхность находится дальше от центра планеты; свой вклад вносит вращение.",
+    "source": "Европейское космическое агентство",
+    "sourceUrl": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/goce/a-force-that-shapes-our-planet",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0094": {
+    "fact": "Название «нихоний» происходит от «Нихон», одного из японских названий Японии. Так создатели элемента отметили страну, где его открыли.",
+    "source": "IUPAC",
+    "sourceUrl": "https://iupac.org/wp-content/uploads/2016/06/Press-Release_Naming-Four-New-Elements_8June2016.pdf#page=1",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0095": {
+    "fact": "Золото настолько податливо, что его можно расплющить в очень тонкие листы. Такими листами украшают произведения искусства и здания.",
+    "source": "Королевское химическое общество",
+    "sourceUrl": "https://periodic-table.rsc.org/element/79/gold",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0096": {
+    "fact": "Железо работает и внутри нас: оно входит в состав гемоглобина, белка, который переносит кислород из лёгких к клеткам.",
+    "source": "Королевское химическое общество",
+    "sourceUrl": "https://periodic-table.rsc.org/element/26/iron",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0097": {
+    "fact": "Алмаз и графит состоят из одного элемента, но при комнатной температуре и обычном давлении более устойчивая форма углерода — графит, а не алмаз.",
+    "source": "Королевское химическое общество",
+    "sourceUrl": "https://periodic-table.rsc.org/element/6/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0098": {
+    "fact": "В двигателях космического шаттла жидкий кислород соединялся с жидким водородом. В результате получались вода и тяга, поднимавшая корабль.",
+    "source": "Королевское химическое общество",
+    "sourceUrl": "https://periodic-table.rsc.org/element/8/",
+    "verifiedAt": "2026-12-09"
   }
 }

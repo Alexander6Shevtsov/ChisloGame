@@ -3,12 +3,13 @@ import hashlib
 import json
 import shutil
 from pathlib import Path
-from validate_bank import validate
+from validate_bank import validate, resolve_modes
 
 ROOT = Path(__file__).resolve().parents[1]
 DESTINATION = ROOT / 'dist'
 records = json.loads((ROOT / 'questions.json').read_text(encoding='utf-8'))
 validate(records)
+records = resolve_modes(records, json.loads((ROOT / 'question-modes.json').read_text(encoding='utf-8')))
 page = (ROOT / 'index.html').read_text(encoding='utf-8')
 stylesheet = (ROOT / 'styles.css').read_text(encoding='utf-8')
 script = (ROOT / 'game.js').read_text(encoding='utf-8')
@@ -26,5 +27,5 @@ DESTINATION.mkdir(exist_ok=True)
 for asset in assets:
     shutil.copyfile(ROOT / asset, DESTINATION / asset)
 (DESTINATION / '.nojekyll').touch()
-(DESTINATION / 'build-info.json').write_text(json.dumps({'version':'1.4','revision':revision,'questions':len(records)}, indent=2)+'\n')
+(DESTINATION / 'build-info.json').write_text(json.dumps({'version':'1.5','revision':revision,'questions':len(records),'modes':{'mixed':len(records), **{mode:sum(record['mode'] == mode for record in records) for mode in ('nostalgia','modern','general')}}}, indent=2)+'\n')
 print(f'Сайт собран: {len(records)} вопросов, ревизия {revision}')

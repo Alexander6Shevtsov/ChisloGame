@@ -51,6 +51,8 @@ def validate(records, previous=None):
         for field in REQUIRED - {'answer'}:
             if not isinstance(record[field], str) or not record[field].strip():
                 raise ValueError(f'{identifier}: пустое поле {field}')
+        if len(record['fact']) > 250:
+            raise ValueError(f'{identifier}: пояснение длиннее 250 символов')
         answer = record['answer']
         if type(answer) not in (int, float) or not math.isfinite(answer):
             raise ValueError(f'{identifier}: ответ должен быть конечным числом')
@@ -82,6 +84,28 @@ def validate(records, previous=None):
     return warnings
 
 
+def resolve_explanations(records, explanations):
+    if not isinstance(explanations, dict):
+        raise ValueError('Пояснения должны быть объектом JSON')
+    lookup = {record['id']: record for record in records}
+    for identifier, entry in explanations.items():
+        if identifier not in lookup:
+            raise ValueError(f'{identifier}: неизвестная карточка пояснения')
+        if not isinstance(entry, dict) or set(entry) != {'fact', 'source', 'sourceUrl', 'verifiedAt'}:
+            raise ValueError(f'{identifier}: неверные поля пояснения')
+        if any(not isinstance(value, str) or not value.strip() for value in entry.values()):
+            raise ValueError(f'{identifier}: пустое поле пояснения')
+        if len(entry['fact']) > 250 or normalize(entry['fact']) == normalize(lookup[identifier]['question']):
+            raise ValueError(f'{identifier}: пояснение должно быть самостоятельным и не длиннее 250 символов')
+        address = urlsplit(entry['sourceUrl'])
+        if address.scheme != 'https' or not address.hostname or address.username or address.password or any(character.isspace() for character in entry['sourceUrl']):
+            raise ValueError(f'{identifier}: нужен корректный HTTPS URL пояснения')
+        date = datetime.date.fromisoformat(entry['verifiedAt'])
+        if date.isoformat() != entry['verifiedAt'] or date > datetime.date.today():
+            raise ValueError(f'{identifier}: некорректная дата проверки пояснения')
+    return [dict(record, fact=explanations[record['id']]['fact'], factSource=explanations[record['id']]['source'], factSourceUrl=explanations[record['id']]['sourceUrl']) if record['id'] in explanations else dict(record) for record in records]
+
+
 def resolve_modes(records, mapping):
     if not isinstance(mapping, dict):
         raise ValueError('Разметка режимов должна быть объектом JSON')
@@ -104,6 +128,7 @@ def main():
     records = json.loads((ROOT / 'questions.json').read_text(encoding='utf-8'))
     warnings = validate(records, previous)
     resolve_modes(records, json.loads((ROOT / 'question-modes.json').read_text(encoding='utf-8')))
+    resolve_explanations(records, json.loads((ROOT / 'fact-explanations.json').read_text(encoding='utf-8')))
     for warning in warnings:
         print('REVIEW:', warning)
     print(f'OK: {len(records)} карточек, исходный банк сохранён. Похожих пар: {len(warnings)}. Проверка содержания источников выполняется отдельно.')

@@ -6,12 +6,36 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from validate_bank import validate, resolve_modes
+from validate_bank import validate, resolve_modes, resolve_explanations
 
 BANK = json.loads((ROOT / 'questions.json').read_text(encoding='utf-8'))
 NEW = {'id': f'q{len(BANK)+1:04d}', 'category':'Наука и измерения', 'question':'Какое число обозначено в тестовой карточке для проверки валидатора?', 'answer':42,'unit':'ед.', 'fact':'Это тестовая запись, не для публикации.', 'source':'Тест', 'sourceUrl':'https://example.com/fixture','verifiedAt':'2026-01-01','factKey':'validator-test-fixture', 'mode':'general'}
 
 class BankTests(unittest.TestCase):
+    def test_explanations_preserve_bank(self):
+        entries = json.loads((ROOT / 'fact-explanations.json').read_text(encoding='utf-8'))
+        original = copy.deepcopy(BANK)
+        resolved = resolve_explanations(BANK, entries)
+        self.assertEqual(BANK, original)
+        self.assertEqual(len(resolved), len(BANK))
+        for before, after in zip(BANK, resolved):
+            self.assertEqual({key: value for key, value in before.items() if key != 'fact'}, {key: value for key, value in after.items() if key not in {'fact', 'factSource', 'factSourceUrl'}})
+            if before['id'] in entries:
+                self.assertEqual(after['fact'], entries[before['id']]['fact'])
+                self.assertEqual(after['factSourceUrl'], entries[before['id']]['sourceUrl'])
+            else:
+                self.assertEqual(before, after)
+    def test_explanations_invalid(self):
+        entries = json.loads((ROOT / 'fact-explanations.json').read_text(encoding='utf-8'))
+        entry = next(iter(entries.values()))
+        for changed in (dict(entry, fact='x'*251), dict(entry, sourceUrl='javascript:alert(1)'), dict(entry, verifiedAt='9999-01-01'), dict(entry, answer=1)):
+            with self.assertRaises(ValueError):
+                resolve_explanations(BANK, {BANK[0]['id']: changed})
+        with self.assertRaises(ValueError):
+            resolve_explanations(BANK, {'q999999': entry})
+    def test_future_fact_length(self):
+        with self.assertRaises(ValueError):
+            validate(BANK + [dict(NEW, fact='x'*251)], BANK)
     def test_modes(self):
         mapping = json.loads((ROOT / 'question-modes.json').read_text(encoding='utf-8'))
         resolved = resolve_modes(BANK, mapping)

@@ -586,5 +586,269 @@
     "source": "Королевское химическое общество",
     "sourceUrl": "https://periodic-table.rsc.org/element/8/",
     "verifiedAt": "2026-12-09"
+  },
+  "q0099": {
+    "fact": "В опыте Торричелли воздух удерживал столб ртути в перевёрнутой трубке. Над ртутью оставалось почти пустое пространство, которое учёный считал вакуумом.",
+    "source": "Museo Galileo",
+    "sourceUrl": "https://catalogue.museogalileo.it/indepth/TorricellianExperiment.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0100": {
+    "fact": "Чтобы измерить полную энергию еды, образец сжигают в специальной камере и измеряют выделившееся тепло. Для питания важна другая величина: энергия, которую организм может использовать.",
+    "source": "ФАО, Energy and protein requirements",
+    "sourceUrl": "https://www.fao.org/4/aa040e/aa040e08.htm",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0101": {
+    "fact": "Разные виды клетчатки дают неодинаковое количество энергии. Некоторые из них бактерии кишечника могут переработать, а другие почти не поддаются такой переработке.",
+    "source": "ФАО, Food energy: methods of analysis and conversion factors",
+    "sourceUrl": "https://www.fao.org/4/y5022e/y5022e04.htm",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0102": {
+    "fact": "При переработке белка часть энергии уходит с мочевиной и другими продуктами обмена. Поэтому калорийность нельзя узнать, просто сжигая белок и измеряя тепло.",
+    "source": "ФАО, Food energy: methods of analysis and conversion factors",
+    "sourceUrl": "https://www.fao.org/4/y5022e/y5022e04.htm",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0103": {
+    "fact": "Шкала pH устроена как шкала с десятикратными шагами: разница в одну единицу означает, что активность ионов водорода различается в десять раз.",
+    "source": "Агентство по охране окружающей среды США",
+    "sourceUrl": "https://www.epa.gov/caddis/ph",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0104": {
+    "fact": "Телескоп похож на машину времени: чем дальше объект, тем дольше летел к нам его свет. Далёкие галактики мы видим такими, какими они были в прошлом.",
+    "source": "NASA, Hubble: Time Travel",
+    "sourceUrl": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0105": {
+    "fact": "Apple представила устройство сразу как телефон, широкоформатный iPod и карманное средство для выхода в интернет. Экраном можно было управлять пальцами, без стилуса.",
+    "source": "Apple, оригинальный пресс-релиз",
+    "sourceUrl": "https://www.apple.com/ie/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0106": {
+    "fact": "С первого дня продаж в США владельцы iPad могли бесплатно скачать iBooks. В приложении был собственный книжный магазин Apple.",
+    "source": "Apple, iPad Arrives This Saturday",
+    "sourceUrl": "https://www.apple.com/newsroom/2010/03/29iPad-Arrives-This-Saturday/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0107": {
+    "fact": "Работа за Macintosh напоминала обычный письменный стол: на экране можно было разложить документы по окнам, менять их размер и выбрасывать ненужное движениями мыши.",
+    "source": "Apple, оригинальный пресс-релиз в архиве Стэнфорда",
+    "sourceUrl": "https://web.stanford.edu/dept/SUL/sites/mac/primary/docs/pr1.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0108": {
+    "fact": "Первое сообщение этого типа отправили не с телефона, а с компьютера. Оно пришло на телефон сотрудника Vodafone.",
+    "source": "Vodafone",
+    "sourceUrl": "https://www.vodafone.com/news/newsroom/technology/25-anniversary-text-message",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0109": {
+    "fact": "На обложке проекта начальник Тима Бернерса-Ли оставил короткую помету: «Расплывчато, но увлекательно». И всё же он разрешил продолжить работу.",
+    "source": "CERN, архив пресс-релизов",
+    "sourceUrl": "https://home.cern/cern-celebrates-20th-anniversary-of-world-wide-web/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0110": {
+    "fact": "Первый веб-сервер стоял в кабинете Бернерса-Ли. На корпусе красными чернилами написали предупреждение, чтобы кто-нибудь случайно не выключил компьютер.",
+    "source": "CERN, A short history of the Web",
+    "sourceUrl": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0111": {
+    "fact": "Короткий ролик сооснователя YouTube Джаведа Карима сняли камерой с низким разрешением. Музей Виктории и Альберта сохраняет не только ролик, но и вид его страницы в раннем YouTube.",
+    "source": "YouTube и Музей Виктории и Альберта",
+    "sourceUrl": "https://blog.youtube/news-and-events/va-museum-youtube-first-video/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0112": {
+    "fact": "Долгое время Instagram предлагал квадратные кадры. Когда появились вертикальные и горизонтальные публикации, в сетке профиля их всё равно показывали квадратными.",
+    "source": "Meta, архив пресс-релизов Instagram",
+    "sourceUrl": "https://about.fb.com/ja/news/2015/08/non-square/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0113": {
+    "fact": "Статьи Википедии проверяют и уточняют добровольцы. Боты тоже помогают следить за правками, а ссылки дают читателю возможность проверить написанное.",
+    "source": "Wikimedia Foundation",
+    "sourceUrl": "https://wikimediafoundation.org/what-we-do/wikimedia-projects/wikipedia/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0114": {
+    "fact": "Секретные чаты Telegram не попадают в облако. Если начать такой чат на телефоне, открыть его с другого устройства не получится.",
+    "source": "Telegram, справка о секретных чатах",
+    "sourceUrl": "https://telegram.org/faq#q-how-are-secret-chats-different",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0115": {
+    "fact": "Чтобы сканер не путал угловые метки QR-кода с рисунками, команда DENSO WAVE искала редкое сочетание светлых и тёмных полос. По этим меткам сканер определяет поворот рисунка.",
+    "source": "DENSO WAVE, история QR-кода",
+    "sourceUrl": "https://www.qrcode.com/en/history/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0116": {
+    "fact": "В первом работающем приборе два близко расположенных золотых контакта прижимали к кусочку германия пластмассовым клинышком. Эта крошечная конструкция усиливала электрический сигнал.",
+    "source": "Computer History Museum",
+    "sourceUrl": "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0117": {
+    "fact": "Слово «байт» не всегда обозначало одну и ту же величину: в ранних компьютерах размер зависел от машины. Поэтому в стандартах связи часто пишут «октет», чтобы не оставлять двусмысленности.",
+    "source": "IETF, RFC 2828",
+    "sourceUrl": "https://www.rfc-editor.org/rfc/rfc2828.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0118": {
+    "fact": "Адреса, начинающиеся с 192.168, выделили для частных сетей. Поэтому одинаковый адрес может одновременно существовать дома у двух соседей.",
+    "source": "IETF, RFC 1918",
+    "sourceUrl": "https://www.rfc-editor.org/rfc/rfc1918.html#section-3",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0119": {
+    "fact": "Ряд соседних групп нулей в таком адресе можно заменить двумя двоеточиями. Рекомендуемая запись сокращает самый длинный ряд, чтобы адрес легче было читать.",
+    "source": "IETF, RFC 5952",
+    "sourceUrl": "https://www.rfc-editor.org/rfc/rfc5952.html#section-4.2",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0120": {
+    "fact": "Стандарт USB 2.0 предусматривал три скоростных режима. Самый медленный предназначался, например, для мышей, которым не нужно передавать много данных.",
+    "source": "USB-IF, спецификация USB 2.0, раздел 4.2.1",
+    "sourceUrl": "https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=48",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0121": {
+    "fact": "Некоторые характеристики USB пережили смену названий. Спецификация USB 3.2 объединила прежние версии семейства, а USB-IF рекомендовал указывать на упаковке возможности устройства, а не только номер стандарта.",
+    "source": "USB-IF, рекомендации по обозначениям USB 3.2",
+    "sourceUrl": "https://www.usb.org/sites/default/files/usb_3_2_language_product_and_packaging_guidelines_final.pdf#page=1",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0122": {
+    "fact": "DVD может хранить данные не только на одном слое: стандарт описывает диски с двумя слоями на одной стороне и диски, которые читаются с обеих сторон.",
+    "source": "Ecma International, стандарт DVD ECMA-267",
+    "sourceUrl": "https://ecma-international.org/wp-content/uploads/ECMA-267_2nd_edition_december_1999.pdf",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0123": {
+    "fact": "Сине-фиолетовый лазер позволяет разместить дорожки ближе друг к другу, чем на DVD. Поэтому диск того же размера хранит больше данных.",
+    "source": "Sony, анонс формата Blu-ray Disc",
+    "sourceUrl": "https://www.sony.com/en/SonyInfo/News/Press/200202/02-0219E/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0124": {
+    "fact": "Чтобы не тратить время на разработку каждой детали, команда IBM брала готовые компоненты. Процессор поставляла Intel, операционную систему — Microsoft, а принтер — Epson.",
+    "source": "IBM, история IBM PC",
+    "sourceUrl": "https://www.ibm.com/history/personal-computer",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0125": {
+    "fact": "На острове Гуанахани Колумб встретил таино. Они были опытными земледельцами и мореплавателями, сочиняли музыку и стихи.",
+    "source": "Библиотека Конгресса США",
+    "sourceUrl": "https://www.loc.gov/exhibits/exploring-the-early-americas/columbus-and-the-taino",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0126": {
+    "fact": "После перехода города под власть османов собор Святой Софии стал мечетью. Его архитектура послужила образцом для османских зодчих.",
+    "source": "Метрополитен-музей",
+    "sourceUrl": "https://www.metmuseum.org/essays/the-art-of-the-ottomans-before-1600",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0127": {
+    "fact": "Испанская корона отправила экспедицию за западным торговым путём к Молуккским островам, где добывали пряности. Кругосветное плавание не было исходной целью.",
+    "source": "ВМС Испании, архив первого кругосветного плавания",
+    "sourceUrl": "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/conocenosnoticias/prefLang-en/00noticias--2019--08--NT-094-NAVY-CELEB-500-en?_pageAction=selectItem&_pageNum=41&_selectedNodeID=3937097&paramNo=000000",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0128": {
+    "fact": "Из пяти кораблей, вышедших с Магелланом, только «Виктория» замкнула круг вокруг Земли. До Севильи её довёл Хуан Себастьян Элькано.",
+    "source": "ВМС Испании, архив первого кругосветного плавания",
+    "sourceUrl": "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/conocenosnoticias/prefLang-en/00noticias--2019--08--NT-094-NAVY-CELEB-500-en?_pageAction=selectItem&_pageNum=41&_selectedNodeID=3937097&paramNo=000000",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0129": {
+    "fact": "Пока Сервантес писал продолжение, кто-то выпустил собственную вторую часть под именем Авельянеды. В подлинном продолжении Дон Кихот меняет маршрут и едет не в Сарагосу, а в Барселону.",
+    "source": "Национальная библиотека Испании, выставка Сервантеса",
+    "sourceUrl": "https://cervantes.bne.es/ficheros/exposicion/ESTUDIOS/01_Una_vida_tras_la_sombra_de_un_mito.pdf#page=34",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0130": {
+    "fact": "Издание книги оплатил астроном Эдмонд Галлей. У Королевского общества не осталось денег после расходов на другой труд — «Историю рыб».",
+    "source": "Кембриджский университет, David Tong",
+    "sourceUrl": "https://www.damtp.cam.ac.uk/user/tong/talks/newton.pdf#page=8",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0131": {
+    "fact": "Не все делегаты подписали Декларацию на заседании, когда её приняли. Подписи на известном пергаментном экземпляре начали ставить уже в августе.",
+    "source": "Национальные архивы США",
+    "sourceUrl": "https://www.archives.gov/founding-docs/declaration-history",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0132": {
+    "fact": "Бастилия считалась символом королевского произвола. Когда крепость открыли, внутри обнаружили всего семь заключённых.",
+    "source": "Елисейский дворец",
+    "sourceUrl": "https://www.elysee.fr/en/french-presidency/bastille-day-14-july",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0133": {
+    "fact": "Наполеон заказал художнику Жаку-Луи Давиду четыре картины о торжествах. Две из них, в том числе полотно о возведении на престол, так и не были написаны.",
+    "source": "Лувр, каталог коллекции",
+    "sourceUrl": "https://collections.louvre.fr/en/ark:/53355/cl010065720",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0134": {
+    "fact": "После пожара в Москве Наполеон не ушёл сразу: он остался в городе и пытался договориться о мире. Соглашения он не дождался.",
+    "source": "Fondation Napoléon, исследование А. Микаберидзе",
+    "sourceUrl": "https://www.napoleon.org/en/magazine/publications/the-burning-of-moscow-napoleons-trial-by-fire-1812/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0135": {
+    "fact": "Личная свобода не означала бесплатную передачу земли в собственность. Чтобы получить надел в собственность, крестьянам предстоял выкуп.",
+    "source": "Президентская библиотека имени Б. Н. Ельцина",
+    "sourceUrl": "https://www.prlib.ru/sites/default/files/u535/160-letie_podpisaniya_manifest_ob_otmene_krepostnogo_prava_v_rossii.pdf#page=13",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0136": {
+    "fact": "Менделеев оставлял в таблице пустые места и предсказывал свойства ещё не открытых элементов. Один из них он назвал «экаалюминием»; позже его открыли и назвали галлием.",
+    "source": "Science History Institute",
+    "sourceUrl": "https://www.sciencehistory.org/stories/magazine/an-element-of-order/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0137": {
+    "fact": "Зелёный цвет статуи — не краска, а патина, которая образовалась на меди. Она защищает металл от дальнейшего износа.",
+    "source": "Служба национальных парков США",
+    "sourceUrl": "https://www.nps.gov/stli/planyourvisit/frequently-asked-questions-statue-of-liberty.htm",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0138": {
+    "fact": "На знаменитом раннем рентгеновском снимке видна рука Берты, жены Рентгена. На изображении различимы не только кости пальцев, но и её обручальное кольцо.",
+    "source": "Nobel Prize, история рентгеновских лучей",
+    "sourceUrl": "https://educationalgames-staging.nobelprize.org/educational/physics/x-rays/history.php",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0139": {
+    "fact": "Монетку на первую попытку выиграл Уилбур Райт, но его взлёт не удался. Когда пришла очередь Орвилла, именно он совершил первый успешный полёт.",
+    "source": "Национальный мемориал братьев Райт, NPS",
+    "sourceUrl": "https://www.nps.gov/wrbr/learn/frequently-asked-questions.htm",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0140": {
+    "fact": "Искатели «Титаника» следовали по цепочке обломков на дне с помощью буксируемых камер. Судовой котёл на изображении помог понять, что нашли именно «Титаник».",
+    "source": "NOAA, архив экспедиций к «Титанику»",
+    "sourceUrl": "https://sanctuaries.noaa.gov/maritime/titanic/past_expeditions.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0141": {
+    "fact": "Нарушение нейтралитета Бельгии стало решающим для вступления Великобритании в войну. До этого Британия взяла на себя обязательство защищать её нейтралитет.",
+    "source": "Имперский военный музей, архив вступления Британии в войну",
+    "sourceUrl": "https://www.iwm.org.uk/sites/default/files/press-release/4_August_1914_Factsheet.pdf#page=1",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0142": {
+    "fact": "Перемирие остановило бои на Западном фронте, но не заменяло мирный договор. Условия мира с Германией оформили отдельно в Версале.",
+    "source": "Госдепартамент США, текст Версальского договора",
+    "sourceUrl": "https://history.state.gov/historicaldocuments/frus1919Parisv13/ch9",
+    "verifiedAt": "2026-12-09"
   }
 }

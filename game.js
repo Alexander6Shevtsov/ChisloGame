@@ -579,6 +579,43 @@
       fireworksController.stop();
       fireworksController = null;
     }
+    function scheduleFireworkAudio(audioContext, destination, noiseBuffer, time, withConfetti) {
+      const source = audioContext.createBufferSource();
+      const lowpass = audioContext.createBiquadFilter();
+      const boom = audioContext.createGain();
+      source.buffer = noiseBuffer;
+      lowpass.type = "lowpass";
+      lowpass.frequency.value = 480;
+      lowpass.Q.value = 0;
+      boom.gain.setValueAtTime(.001, time);
+      boom.gain.linearRampToValueAtTime(.46, time + .014);
+      boom.gain.exponentialRampToValueAtTime(.001, time + .65);
+      source.connect(lowpass); lowpass.connect(boom); boom.connect(destination);
+      const nodes = [source, lowpass, boom];
+      if (withConfetti) {
+        const paperHighpass = audioContext.createBiquadFilter();
+        const paperLowpass = audioContext.createBiquadFilter();
+        const paper = audioContext.createGain();
+        paperHighpass.type = "highpass";
+        paperHighpass.frequency.value = 350;
+        paperHighpass.Q.value = 0;
+        paperLowpass.type = "lowpass";
+        paperLowpass.frequency.value = 1700;
+        paperLowpass.Q.value = 0;
+        paper.gain.setValueAtTime(0, time);
+        paper.gain.setValueAtTime(0, time + .045);
+        paper.gain.linearRampToValueAtTime(.16, time + .055);
+        paper.gain.exponentialRampToValueAtTime(.045, time + .105);
+        paper.gain.linearRampToValueAtTime(.07, time + .16);
+        paper.gain.exponentialRampToValueAtTime(.001, time + .47);
+        paper.gain.linearRampToValueAtTime(0, time + .50);
+        source.connect(paperHighpass); paperHighpass.connect(paperLowpass);
+        paperLowpass.connect(paper); paper.connect(destination);
+        nodes.push(paperHighpass, paperLowpass, paper);
+      }
+      source.onended = () => nodes.forEach((node) => node.disconnect());
+      source.start(time); source.stop(time + .79);
+    }
     function startFireworks() {
       if (fireworksController) return;
       const canvas = document.createElement("canvas");
@@ -598,6 +635,7 @@
       let fireworkBus = null;
       let noiseBuffer = null;
       let lastBoomTime = -Infinity;
+      let lastConfettiTime = -Infinity;
       root.classList.add("has-fireworks");
       document.body.insertBefore(canvas, root);
       function muteFireworks() {
@@ -622,31 +660,9 @@
             const samples = noiseBuffer.getChannelData(0);
             for (let index = 0; index < samples.length; index++) samples[index] = Math.random() * 2 - 1;
           }
-          const source = soundContext.createBufferSource();
-          const lowpass = soundContext.createBiquadFilter();
-          const highpass = soundContext.createBiquadFilter();
-          const boom = soundContext.createGain();
-          const crackle = soundContext.createGain();
-          source.buffer = noiseBuffer;
-          lowpass.type = "lowpass";
-          lowpass.frequency.setValueAtTime(740, time);
-          lowpass.frequency.exponentialRampToValueAtTime(85, time + .55);
-          highpass.type = "highpass";
-          highpass.frequency.value = 2300;
-          boom.gain.setValueAtTime(.001, time);
-          boom.gain.linearRampToValueAtTime(.46, time + .014);
-          boom.gain.exponentialRampToValueAtTime(.001, time + .65);
-          crackle.gain.setValueAtTime(.001, time);
-          for (let index = 0; index < 5; index++) {
-            const offset = time + .09 + index * .085 + Math.random() * .025;
-            crackle.gain.setValueAtTime(.001, offset);
-            crackle.gain.linearRampToValueAtTime(.07 + Math.random() * .07, offset + .008);
-            crackle.gain.exponentialRampToValueAtTime(.001, offset + .04);
-          }
-          source.connect(lowpass); lowpass.connect(boom); boom.connect(fireworkBus);
-          source.connect(highpass); highpass.connect(crackle); crackle.connect(fireworkBus);
-          source.onended = () => { [source, lowpass, highpass, boom, crackle].forEach((node) => node.disconnect()); };
-          source.start(time); source.stop(time + .79);
+          const withConfetti = time - lastConfettiTime >= 2;
+          scheduleFireworkAudio(soundContext, fireworkBus, noiseBuffer, time, withConfetti);
+          if (withConfetti) lastConfettiTime = time;
         } catch (error) { }
       }
       function resizeCanvas() {

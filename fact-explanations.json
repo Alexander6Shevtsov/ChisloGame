@@ -1114,5 +1114,269 @@
     "source": "Bethel Woods Center for the Arts",
     "sourceUrl": "https://www.bethelwoodscenter.org/visit/visit-faqs",
     "verifiedAt": "2026-12-09"
+  },
+  "q0187": {
+    "fact": "Мерные ложки и чашки помогают повторить рецепт, но для точной выпечки надёжнее весы: они измеряют массу, а не объём ингредиента.",
+    "source": "NIST",
+    "sourceUrl": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-culinary-measurement-tips",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0188": {
+    "fact": "При измерении сухих продуктов лишнее с края мерной ёмкости снимают. Иначе горка превращается в незаметную добавку к рецепту.",
+    "source": "NIST",
+    "sourceUrl": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-culinary-measurement-tips",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0189": {
+    "fact": "У литра есть два официальных латинских обозначения: l и L. Заглавную букву разрешили, чтобы строчную не путали с цифрой 1.",
+    "source": "Международное бюро мер и весов",
+    "sourceUrl": "https://www.bipm.org/en/-/resolution-cgpm-16-6",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0190": {
+    "fact": "Бутылки для шампанского делают из толстого стекла: оно выдерживает давление газа. В XVIII веке бутылки нередко лопались прямо в погребах.",
+    "source": "Comité Champagne",
+    "sourceUrl": "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/champagne-bottles-bottling",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0191": {
+    "fact": "На американских таблицах пищевой ценности чашку по правилам маркировки принимают за 240 мл. Поэтому порция на этикетке и точный пересчёт старого рецепта могут отличаться.",
+    "source": "Электронный свод федеральных правил США, 21 CFR § 101.9",
+    "sourceUrl": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0192": {
+    "fact": "Если налить американский галлон в меру на один британский галлон, она останется заполнена лишь примерно на пять шестых.",
+    "source": "NIST",
+    "sourceUrl": "https://www.nist.gov/system/files/documents/2025/12/23/2026_NIST_HB133_AppendixE-20251222.pdf#page=25",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0193": {
+    "fact": "Мякоть арбуза бывает белой, жёлтой или оранжевой. В красной мякоти среди красящих веществ преобладает ликопин.",
+    "source": "Horticulture Research",
+    "sourceUrl": "https://www.nature.com/articles/hortres201536",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0194": {
+    "fact": "Горечь огурца часто сильнее возле плодоножки: вещества, которые её вызывают, могут скапливаться в кожуре и прямо под ней.",
+    "source": "Purdue University Extension",
+    "sourceUrl": "https://www.extension.purdue.edu/foodlink/food.php?food=cucumber",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0195": {
+    "fact": "То, что похоже на семечки на клубнике, с точки зрения ботаника — крошечные сухие плоды. Семечко спрятано внутри каждого из них.",
+    "source": "NC State Extension",
+    "sourceUrl": "https://content.ces.ncsu.edu/southern-regional-strawberry-plasticulture-production-guide",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0196": {
+    "fact": "У пупочного апельсина внутри большого плода формируется маленький второй. Именно он оставляет снаружи характерный «пупок».",
+    "source": "University of Florida IFAS Extension",
+    "sourceUrl": "https://citrusagents.ifas.ufl.edu/media/crecifasufledu/citrus-agents/docs/citrus-publications/Master_Gardener_Training_4_15.pdf#page=146",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0197": {
+    "fact": "Белые витые тяжи возле желтка образуются, когда яйцо вращается внутри курицы и нити белка скручиваются. Это нормальная часть яйца.",
+    "source": "USDA, Egg Grading Manual",
+    "sourceUrl": "https://www.ams.usda.gov/sites/default/files/EggGradingManual.pdf#page=15",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0198": {
+    "fact": "Кофе без кофеина не обязательно совсем его лишён: после обработки небольшое количество кофеина может остаться.",
+    "source": "FDA",
+    "sourceUrl": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0199": {
+    "fact": "Кофеин может попасть в энергетик не только как отдельная добавка. Например, его содержит и гуарана, которую используют в некоторых напитках.",
+    "source": "FDA",
+    "sourceUrl": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0200": {
+    "fact": "Отработанное растительное масло может стать сырьём для мыла или биодизеля. Некоторые пункты переработки собирают его отдельно.",
+    "source": "USDA Food Safety and Inspection Service",
+    "sourceUrl": "https://ask.fsis.usda.gov/article/Can-oil-be-reused-safely",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0201": {
+    "fact": "Цвет скорлупы не определяет сорт качества яйца. При проверке обращают внимание на состояние скорлупы и содержимого, а не на оттенок.",
+    "source": "USDA Agricultural Marketing Service",
+    "sourceUrl": "https://www.ams.usda.gov/publications/qa-shell-eggs",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0202": {
+    "fact": "Фигурную бутылку Coca-Cola задумали так, чтобы её можно было узнать даже в темноте или по осколкам. Так производитель пытался отличить её от подражаний.",
+    "source": "The Coca-Cola Company",
+    "sourceUrl": "https://www.coca-colacompany.com/about-us/history/11-facts-about-the-coca-cola-contour-bottle",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0203": {
+    "fact": "Идея быстро сушить лапшу в масле пришла Момофуку Андо, когда он наблюдал за жаркой темпуры: пузырьки показывали, как из теста уходит влага.",
+    "source": "Nissin Foods Group",
+    "sourceUrl": "https://www.nissin.com/en_jp/about/founder/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0204": {
+    "fact": "Предшественницу Nutella делали в форме батона: его резали ножом и намазывали ломтики на хлеб. Пасту назвали в честь местного карнавального персонажа.",
+    "source": "Ferrero, история Nutella",
+    "sourceUrl": "https://www.nutella.com/us/en/inside-nutella/our-heritage",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0205": {
+    "fact": "Спенсер запатентовал способ готовить попкорн прямо на початке. В патенте он описал, как нагревал приправленный початок в пакете.",
+    "source": "Патент США US2480679A, Перси Спенсер",
+    "sourceUrl": "https://patents.google.com/patent/US2480679A/en",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0206": {
+    "fact": "Первую Coca-Cola продавали в розлив в аптеке, а не в бутылках: сироп смешивали с газированной водой и брали пять центов за стакан.",
+    "source": "The Coca-Cola Company",
+    "sourceUrl": "https://www.coca-colacompany.com/about-us/history/the-birth-of-a-refreshing-idea",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0207": {
+    "fact": "На Олимпиаде в Лондоне старт отодвинули так, чтобы его видели дети из королевской детской в Виндзоре, а финиш оставили перед королевской трибуной.",
+    "source": "World Athletics, история марафона",
+    "sourceUrl": "https://worldathletics.org/disciplines/race-walks/marathon",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0208": {
+    "fact": "Первый чемпионат мира по полумарафону провели одновременно с массовым забегом Great North Run. Маршрут начинался в Ньюкасле и заканчивался в Саут-Шилдсе.",
+    "source": "World Athletics, история чемпионатов мира по полумарафону",
+    "sourceUrl": "https://worldathletics.org/news/iaaf-news/world-half-marathon-championships-history",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0209": {
+    "fact": "Для официального замера первой дорожки с бордюром воображаемую линию проводят в 30 сантиметрах от бордюра, а не прямо вдоль его края.",
+    "source": "World Athletics, технические правила",
+    "sourceUrl": "https://worldathletics.org/download/download?filename=df5b2373-0019-4fab-9c1a-e8409ee99bef.pdf&urlslug=Competition+and+Technical+Rules+%E2%80%93+2026+Edition#page=103",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0210": {
+    "fact": "В бассейне электронный секундомер останавливается не от любого прикосновения: пловец должен с достаточной силой нажать на контактную панель.",
+    "source": "World Aquatics",
+    "sourceUrl": "https://www.worldaquatics.com/news/1909699/millorad-cavic-srb-be-ready-to-run-into-that-burning-building-",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0211": {
+    "fact": "Высота кольца появилась не из расчётов: у первых корзин роль опоры сыграли перила балкона спортзала. Именно их высота задала привычный уровень.",
+    "source": "Springfield College",
+    "sourceUrl": "https://springfieldcollegepride.com/sports/2023/10/20/information-birthplace-basketball.aspx",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0212": {
+    "fact": "Если мяч покинул руки бросающего до сирены, попадание может засчитаться, даже когда мяч проходит через кольцо уже после сигнала.",
+    "source": "NBA, официальные правила, раздел 5",
+    "sourceUrl": "https://official.nba.com/rule-no-5-scoring-and-timing/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0213": {
+    "fact": "После стартового спорного мяча в ситуациях спорного мяча право на вбрасывание обычно передают по очереди. Электронная или механическая стрелка показывает, чья очередь.",
+    "source": "FIBA, официальные правила, статья 12",
+    "sourceUrl": "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-v10a.pdf#page=19",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0214": {
+    "fact": "Долгое празднование забитого мяча способно удлинить матч: время таких пауз судья учитывает при назначении добавленного времени.",
+    "source": "IFAB, Правило 7",
+    "sourceUrl": "https://www.theifab.com/laws/2025-26/the-duration-of-the-match/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0215": {
+    "fact": "У команды есть и нижний предел: если на поле меньше семи её игроков, матч нельзя начать, а при остановке игры нельзя и возобновить.",
+    "source": "IFAB, Правило 3",
+    "sourceUrl": "https://www.theifab.com/laws/latest/the-players/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0216": {
+    "fact": "Вратарю нельзя полностью уйти вперёд до удара: в момент контакта с мячом хотя бы часть одной стопы должна быть на линии ворот, над ней или за ней.",
+    "source": "IFAB, Правило 14",
+    "sourceUrl": "https://www.theifab.com/laws/latest/the-penalty-kick/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0217": {
+    "fact": "У футбольных ворот регламентируют даже цвет и толщину: стойки и перекладина должны быть белыми и одинаковыми по ширине и глубине.",
+    "source": "IFAB, Правило 1",
+    "sourceUrl": "https://www.theifab.com/laws/latest/the-field-of-play/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0218": {
+    "fact": "Мяч, пересёкший линию ворот лишь частично, ещё не гол. За линией должен оказаться весь мяч, даже если его большая часть уже в воротах.",
+    "source": "IFAB, Правило 10",
+    "sourceUrl": "https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0219": {
+    "fact": "Если принимающая команда выигрывает розыгрыш, она получает право подавать, а игроки переходят на одну позицию по часовой стрелке.",
+    "source": "FIVB, официальные правила волейбола",
+    "sourceUrl": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf#page=16",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0220": {
+    "fact": "Сетку меряют в центре площадки; над обеими боковыми линиями высота должна быть одинаковой и может превышать норму не больше чем на два сантиметра.",
+    "source": "FIVB, официальные правила волейбола",
+    "sourceUrl": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf#page=16",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0221": {
+    "fact": "Решение о гидрокостюмах принимают после замера температуры воды. Главный судья объявляет его незадолго до заплыва.",
+    "source": "World Triathlon",
+    "sourceUrl": "https://triathlon.org/faqs",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0222": {
+    "fact": "В зоне смены этапов велосипед ведут рядом. Сесть в седло можно только у специальной линии на выезде, а шлем застёгивают заранее.",
+    "source": "World Triathlon, руководство для спортсменов",
+    "sourceUrl": "https://moodle-assets.triathlon.org/Webinars/AthleteDevelopmentModel_FundamentalMovementSkills_ENGLISH.pdf#page=11",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0223": {
+    "fact": "Перед бегом спортсменам надо спешиться у специальной линии и пройти зону смены этапов. Потерянные там секунды потом приходится отыгрывать на бегу.",
+    "source": "World Triathlon, учебный центр",
+    "sourceUrl": "https://education.triathlon.org/mod/forum/discuss.php?d=2150",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0224": {
+    "fact": "Пьер де Кубертен объяснял выбор палитры так: краски колец вместе с белым фоном охватывали цвета флагов всех стран его эпохи.",
+    "source": "Международный олимпийский комитет",
+    "sourceUrl": "https://www.olympics.com/ioc/olympic-rings",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0225": {
+    "fact": "Победителям первых современных Игр вручали серебряную медаль и оливковый венок. Знакомая тройка «золото, серебро, бронза» появилась позже.",
+    "source": "Олимпийский музей, МОК",
+    "sourceUrl": "https://stillmed.olympics.com/media/Document%20Library/Museum/Visit/TOM-Schools/Teaching-Resources/Information-Kit-on-the-Olympic-Games/Information-Kit-on-the-Olympic-Games-EN.pdf#page=65",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0226": {
+    "fact": "Нейсмит искал деревянные ящики, но школьный сторож принёс корзины из-под персиков. Поначалу после точного броска мяч приходилось доставать вручную.",
+    "source": "Springfield College",
+    "sourceUrl": "https://springfieldcollegepride.com/sports/2023/10/20/information-birthplace-basketball.aspx",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0227": {
+    "fact": "Быстрый способ проверить, что шахматная доска не развёрнута боком: ближайшая угловая клетка справа от каждого игрока должна быть белой.",
+    "source": "FIDE, правила шахмат, статья 2",
+    "sourceUrl": "https://handbook.fide.com/chapter/e012023",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0228": {
+    "fact": "Пешку, дошедшую до противоположного края, можно превратить в ферзя, даже если свой ферзь ещё на доске. Выбор не ограничен уже взятыми фигурами.",
+    "source": "FIDE, правила шахмат, статья 3",
+    "sourceUrl": "https://handbook.fide.com/chapter/e012023",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0229": {
+    "fact": "Протокол финала фиксирует не только время на финише, но и реакцию на выстрел. У Болта между сигналом и стартовой реакцией прошло 0,146 секунды.",
+    "source": "World Athletics, официальный протокол",
+    "sourceUrl": "https://worldathletics.org/download/competition?filename=AT-100-M-F--1--.RS1.pdf&path=%5Cpdf%5C3658%5C&updatedOn=11%2F09%2F2012+12%3A59%3A40&urlslug=100-metres-Official+Results#page=1",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0230": {
+    "fact": "В берлинском финале на этом забеге Болт установил рекорд при небольшом встречном ветре. Его измерили и внесли в протокол со знаком минус.",
+    "source": "World Athletics, официальный протокол",
+    "sourceUrl": "https://worldathletics.org/en/competitions/world-athletics-championships/12th-iaaf-world-championships-in-athletics-6998524/results/men/200-metres/final/result",
+    "verifiedAt": "2026-12-09"
   }
 }

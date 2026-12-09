@@ -58,5 +58,269 @@
     "source": "NASA Science",
     "sourceUrl": "https://science.nasa.gov/venus/venus-facts/",
     "verifiedAt": "2026-12-09"
+  },
+  "q0009": {
+    "fact": "Уран вращается будто лёжа на боку. Из-за такого наклона его полюса подолгу обращены то к Солнцу, то в сторону от него.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/uranus/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0010": {
+    "fact": "Почти вся масса Солнечной системы сосредоточена в Солнце. Даже если сложить массы всех планет, их доля останется совсем небольшой.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/sun/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0011": {
+    "fact": "Обратная сторона Луны не остаётся в темноте. Солнце освещает и её, просто с Земли мы почти всегда видим другую сторону.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/moon/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0012": {
+    "fact": "У Марса есть спутники Фобос и Деймос, похожие по форме на картофелины. Их притяжение слишком слабо, чтобы сделать их круглыми.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/mars/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0014": {
+    "fact": "Нептун сначала вычислили, а уже потом нашли в телескоп. Подсказкой стали отклонения Урана от предсказанной орбиты.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/asset/hubble/neptunes-anniversary-portraits/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0015": {
+    "fact": "Когда зонд «Новые горизонты» приблизился к Плутону, на снимках проступила яркая область в форме сердца.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0016": {
+    "fact": "Рыжий оттенок Марса создаёт пыль с окисленным железом. По сути, цвет планете придаёт ржавчина.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/mars/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0018": {
+    "fact": "Большое красное пятно Юпитера — не участок суши, а гигантский вихрь в облаках. У планеты нет твёрдой поверхности, которая могла бы затормозить такие вихри.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0019": {
+    "fact": "Не все планеты обращаются вокруг звёзд. Планеты-бродяги движутся в космосе сами по себе.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/solar-system/planets/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0020": {
+    "fact": "Цереру сначала считали планетой, затем астероидом. Сейчас она считается карликовой планетой и находится в главном поясе астероидов между Марсом и Юпитером.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/dwarf-planets/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0021": {
+    "fact": "Пока Армстронг и Олдрин были на Луне, Майкл Коллинз оставался на орбите в командном модуле. На поверхность он не спускался.",
+    "source": "NASA",
+    "sourceUrl": "https://www.nasa.gov/mission/apollo-11/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0022": {
+    "fact": "«Вояджер-1» стартовал позже «Вояджера-2», но вышел из пояса астероидов раньше: его маршрут был быстрее.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0023": {
+    "fact": "Метр сегодня определяют через скорость света и секунду. Для воспроизведения единицы длины эталонная линейка больше не нужна.",
+    "source": "NIST",
+    "sourceUrl": "https://www.nist.gov/si-redefinition/definitions-si-base-units",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0024": {
+    "fact": "При полном солнечном затмении вокруг закрытого Луной диска видно светлое сияние. Это корона, внешняя часть атмосферы Солнца.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/sun/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0025": {
+    "fact": "Глубину под кораблём можно измерить эхом: прибор посылает звуковой сигнал и рассчитывает расстояние по времени его возвращения.",
+    "source": "NOAA",
+    "sourceUrl": "https://oceanservice.noaa.gov/facts/backscatter.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0026": {
+    "fact": "Даже в Бездне Челленджера нашли жизнь: там обнаружили фораминифер, крошечных одноклеточных обитателей океана.",
+    "source": "NOAA",
+    "sourceUrl": "https://www.noaa.gov/jetstream/ocean/layers-of-ocean",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0027": {
+    "fact": "Если считать от подножия до вершины, Эверест уступает гавайской Мауна-Кеа. Большая часть этого вулкана скрыта под водой.",
+    "source": "NOAA",
+    "sourceUrl": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0028": {
+    "fact": "Океан не только запасает солнечное тепло: течения переносят его из одних широт в другие и влияют на климат побережий.",
+    "source": "NOAA",
+    "sourceUrl": "https://oceanexplorer.noaa.gov/ocean-fact/climate/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0029": {
+    "fact": "Часть гор на северо-востоке Омана сложена породами, которые когда-то лежали под дном древнего океана. Теперь их можно увидеть на суше.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/earths-crust-exposed-in-oman-77569/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0030": {
+    "fact": "Если мерить высоту от центра Земли, победит не Эверест, а эквадорский вулкан Чимборасо. Ему помогает то, что Земля выпуклее вблизи экватора.",
+    "source": "NOAA",
+    "sourceUrl": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0031": {
+    "fact": "Молодая Земля собрала материал из вращавшегося облака газа и пыли. Частицы сближались благодаря притяжению.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/earth/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0032": {
+    "fact": "Молния помогает переводить азот из воздуха в соединения, которые с дождём попадают в почву. В таком виде азот может пригодиться растениям.",
+    "source": "NOAA",
+    "sourceUrl": "https://gml.noaa.gov/education/info_activities/pdfs/TBI_nitrogen_cycle.pdf#page=2",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0033": {
+    "fact": "Кислород производят не только деревья. Большую часть кислорода, который образуется в океане, создаёт дрейфующий у поверхности планктон.",
+    "source": "NOAA",
+    "sourceUrl": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0034": {
+    "fact": "В быстрой реке переохлаждённая вода может образовывать россыпь мелких льдинок вместо сплошной корки. Такие кристаллы называют шугой.",
+    "source": "USGS",
+    "sourceUrl": "https://pubs.usgs.gov/of/1986/0515/report.pdf#page=7",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0035": {
+    "fact": "Высоко в горах сварить яйцо вкрутую дольше: атмосферное давление ниже, вода закипает раньше и остаётся менее горячей.",
+    "source": "USGS",
+    "sourceUrl": "https://www.usgs.gov/water-science-school/science/facts-about-water?items_per_page=6&page=1",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0036": {
+    "fact": "Байкал выделяется не только глубиной. Многие его растения и животные встречаются только здесь.",
+    "source": "ЮНЕСКО",
+    "sourceUrl": "https://whc.unesco.org/en/decisions/2968/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0037": {
+    "fact": "Байкал считается самым древним озером на Земле. Его возраст оценивают примерно в 25 миллионов лет.",
+    "source": "ЮНЕСКО",
+    "sourceUrl": "https://whc.unesco.org/en/documents/123137",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0038": {
+    "fact": "Когда-то нынешние материки составляли единый суперконтинент Пангею. По мере их расхождения между ними начал формироваться Атлантический океан.",
+    "source": "USGS",
+    "sourceUrl": "https://www.usgs.gov/faqs/what-was-pangea",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0039": {
+    "fact": "Воды вокруг Антарктиды несёт течение, которое обходит земной шар целиком. Это единственное течение на планете с таким маршрутом.",
+    "source": "NOAA",
+    "sourceUrl": "https://www.aoml.noaa.gov/phod/altimetry/cvar/acc/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0040": {
+    "fact": "Антарктида считается пустыней, несмотря на огромные запасы льда. Дело не в температуре, а в том, как мало там выпадает осадков.",
+    "source": "British Antarctic Survey",
+    "sourceUrl": "https://www.bas.ac.uk/about/education-and-schools/antarctic-factsheet/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0041": {
+    "fact": "Ветры уносят пыль из Сахары через Атлантику. Когда эта пыль оседает над Амазонией, она приносит в тропический лес питательный фосфор.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/science-research/earth-science/29apr_amazondust/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0042": {
+    "fact": "Под станцией «Восток» начинается большое подлёдное озеро. Его южный конец находится прямо под станцией, а северный лежит далеко за её пределами.",
+    "source": "British Antarctic Survey",
+    "sourceUrl": "https://www.bas.ac.uk/wp-content/uploads/2015/05/subglacial_lake_ellsworth_final_cee.pdf#page=45",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0043": {
+    "fact": "Часть морских солей приходит с суши: вода вымывает вещества из горных пород, а реки несут их в океан.",
+    "source": "NOAA",
+    "sourceUrl": "https://oceanservice.noaa.gov/facts/whysalty.html?v=2",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0044": {
+    "fact": "Астрономы могут пользоваться часами по звёздам: одна и та же звезда каждый день пересекает местный небесный меридиан в один и тот же звёздный час.",
+    "source": "Военно-морская обсерватория США",
+    "sourceUrl": "https://aa.usno.navy.mil/data/siderealtime",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0045": {
+    "fact": "Слонёнок не сразу умеет ловко управлять хоботом. В детстве он тренирует это движение, как и согласованную работу ног.",
+    "source": "San Diego Zoo Wildlife Alliance",
+    "sourceUrl": "https://animals.sandiegozoo.org/animals/elephant",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0046": {
+    "fact": "Жираф может обхватить листья языком и губами и вытащить их между колючками акации.",
+    "source": "San Diego Zoo Wildlife Alliance",
+    "sourceUrl": "https://animals.sandiegozoo.org/animals/giraffe?qt-animals_page_content_tabs=1",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0047": {
+    "fact": "Хвост гепарда работает как руль: помогает быстро менять направление на бегу. Гибкий позвоночник действует как пружина и удлиняет шаг.",
+    "source": "Смитсоновский институт",
+    "sourceUrl": "https://nationalzoo.si.edu/animals/cheetah",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0048": {
+    "fact": "Синий кит питается крошечным крилем. Он захватывает воду вместе с рачками и выпускает её через пластины китового уса, словно через сито.",
+    "source": "NOAA Fisheries",
+    "sourceUrl": "https://www.fisheries.noaa.gov/species/blue-whale",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0049": {
+    "fact": "Не все синие киты отправляются в дальние сезонные путешествия. Исследователи нашли оседлую популяцию в северной части Индийского океана.",
+    "source": "NOAA Fisheries",
+    "sourceUrl": "https://www.fisheries.noaa.gov/species/blue-whale",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0050": {
+    "fact": "Гигантский тихоокеанский осьминог может научиться открывать банки и решать головоломки.",
+    "source": "Monterey Bay Aquarium",
+    "sourceUrl": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/giant-pacific-octopus",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0051": {
+    "fact": "Некоторые пауки выпускают шелковую нить и позволяют ветру вытянуть её. Так можно переправиться через промежуток, не спускаясь на землю.",
+    "source": "Смитсоновский институт, исследование Уильяма Эберхарда",
+    "sourceUrl": "https://stri-apps.si.edu/docs/publications/pdfs/1987_JoA_How_spiders_initiate_airborne_lines.pdf#page=1",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0052": {
+    "fact": "Муравьи обмениваются сообщениями с помощью запахов. Разные химические сигналы помогают сородичам понять, что происходит в колонии.",
+    "source": "San Diego Zoo Wildlife Alliance",
+    "sourceUrl": "https://animals.sandiegozoo.org/animals/ant",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0053": {
+    "fact": "Крылья голубой бабочки морфо покрыты чешуйками с микроскопическими бороздками. Их форма усиливает отражение синего света.",
+    "source": "Смитсоновский институт",
+    "sourceUrl": "https://naturalhistory.si.edu/education/teaching-resources/featured-collections/what-makes-things-blue",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0054": {
+    "fact": "Пчела видит ультрафиолет, недоступный человеческому глазу. Поэтому она замечает на цветке узоры, которые направляют её к нектару.",
+    "source": "Университет Флориды, UF/IFAS",
+    "sourceUrl": "https://ask.ifas.ufl.edu/publication/4H419.pdf#page=9",
+    "verifiedAt": "2026-12-09"
   }
 }

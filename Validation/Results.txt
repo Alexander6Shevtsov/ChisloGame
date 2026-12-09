@@ -1,0 +1,13 @@
+PASS sequential execution, failure isolation, result ordering (4 attempts, 3 reports)
+PASS empty batch
+PASS ZIP creation with UTF-8 filenames and multi-chunk payloads
+PASS single report archive
+PASS zero-byte file archive
+PASS empty/duplicate/non-JSON/missing input rejection and partial ZIP cleanup
+PASS existing archive is not overwritten
+PASS face coordinate transform, bounding box, non-finite rejection and Codable round trip
+PASS existing MediaPipe report round trip: Experiment82_8_Overhand.json, 176 frames
+PASS existing MediaPipe report round trip: Experiment82_8_Underhand.json, 194 frames
+PASS existing MediaPipe report round trip: Experiment82_8_Chin_CloseUp.json, 181 frames
+PASS existing MediaPipe report round trip: Experiment82_8_Chair_Assisted.json, 96 frames
+PASS face-only empty result preserved independently of pose count

@@ -1,0 +1,1 @@
+Extract BenchmarkPoint through BenchmarkReport from Benchmark.swift (before enum BenchmarkError) into a standalone Swift file with import Foundation. Compile that file, BatchSupport.swift and Schema/main.swift; pass paths to original MediaPipe JSON to executable. See Results.txt. Pure data tests only, not Vision SDK tests.

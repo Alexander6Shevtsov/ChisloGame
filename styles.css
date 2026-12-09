@@ -249,3 +249,10 @@
     .answer-timer.is-urgent .timer-fill { background:#ffb77a; }
     .answer-timer.is-complete .timer-track { display:none; }
     @media (prefers-reduced-motion:reduce) { .timer-fill { transition:none; } }
+
+    .play-format-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0 0 22px; }
+    .play-format-choice { min-height:46px; border-radius:12px; padding:8px; background:#12192a; border:1px solid var(--border); color:#bec9e1; font-size:13px; font-weight:800; }
+    .play-format-choice[aria-pressed="true"] { border-color:var(--accent); background:rgba(216,255,106,.11); color:var(--accent); }
+    .has-fireworks .end-layout h1, .has-fireworks .end-subtitle, .has-fireworks .end-stats, .has-fireworks .end-layout .eyebrow { text-shadow:0 2px 6px #090b16,0 0 12px #090b16,0 0 20px #090b16; }
+    .has-fireworks .trophy-icon { filter:drop-shadow(0 0 18px rgba(255,209,102,.6)); }
+    @media (max-width:380px) { .play-format-choice { font-size:12px; } }

@@ -16,6 +16,8 @@ BASE_COUNT = 301
 BASE_HASH = '552342df50202b9319cb82714e8c5fee6700387c3200250138438e7d52b87dfa'
 REQUIRED = {'id', 'category', 'question', 'answer', 'unit', 'fact'}
 EXTRA = {'source', 'sourceUrl', 'verifiedAt', 'factKey'}
+MODE_START = 312
+QUESTION_MODES = {'general', 'nostalgia', 'modern'}
 
 
 def digest(records):
@@ -38,8 +40,12 @@ def validate(records, previous=None):
     warnings = []
     for index, record in enumerate(records, 1):
         identifier = f'q{index:04d}'
-        if not isinstance(record, dict) or not REQUIRED <= record.keys() or record.keys() - REQUIRED - EXTRA:
+        if not isinstance(record, dict) or not REQUIRED <= record.keys() or record.keys() - REQUIRED - EXTRA - {'mode'}:
             raise ValueError(f'{identifier}: некорректные поля')
+        if index < MODE_START and 'mode' in record:
+            raise ValueError(f'{identifier}: режим старой карточки определяется отдельной разметкой')
+        if index >= MODE_START and (not isinstance(record.get('mode'), str) or record['mode'] not in QUESTION_MODES):
+            raise ValueError(f'{identifier}: обязательное поле mode: general, nostalgia или modern')
         if record['id'] != identifier:
             raise ValueError(f'{identifier}: нарушена последовательность ID')
         for field in REQUIRED - {'answer'}:
@@ -76,6 +82,16 @@ def validate(records, previous=None):
     return warnings
 
 
+def resolve_modes(records, mapping):
+    if not isinstance(mapping, dict):
+        raise ValueError('Разметка режимов должна быть объектом JSON')
+    legacy_ids = {record['id'] for record in records[:MODE_START - 1]}
+    for identifier, mode in mapping.items():
+        if identifier not in legacy_ids or not isinstance(mode, str) or mode not in {'nostalgia', 'modern'}:
+            raise ValueError(f'{identifier}: некорректная разметка старой карточки')
+    return [dict(record, mode=record.get('mode', mapping.get(record['id'], 'general'))) for record in records]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--base', help='Git SHA предыдущей опубликованной версии')
@@ -87,6 +103,7 @@ def main():
         previous = json.loads(subprocess.check_output(['git', 'show', f'{arguments.base}:questions.json'], cwd=ROOT, text=True))
     records = json.loads((ROOT / 'questions.json').read_text(encoding='utf-8'))
     warnings = validate(records, previous)
+    resolve_modes(records, json.loads((ROOT / 'question-modes.json').read_text(encoding='utf-8')))
     for warning in warnings:
         print('REVIEW:', warning)
     print(f'OK: {len(records)} карточек, исходный банк сохранён. Похожих пар: {len(warnings)}. Проверка содержания источников выполняется отдельно.')

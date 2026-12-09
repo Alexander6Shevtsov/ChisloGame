@@ -6,12 +6,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from validate_bank import validate
+from validate_bank import validate, resolve_modes
 
 BANK = json.loads((ROOT / 'questions.json').read_text(encoding='utf-8'))
-NEW = {'id': f'q{len(BANK)+1:04d}', 'category':'Наука и измерения', 'question':'Какое число обозначено в тестовой карточке для проверки валидатора?', 'answer':42,'unit':'ед.', 'fact':'Это тестовая запись, не для публикации.', 'source':'Тест', 'sourceUrl':'https://example.com/fixture','verifiedAt':'2026-01-01','factKey':'validator-test-fixture'}
+NEW = {'id': f'q{len(BANK)+1:04d}', 'category':'Наука и измерения', 'question':'Какое число обозначено в тестовой карточке для проверки валидатора?', 'answer':42,'unit':'ед.', 'fact':'Это тестовая запись, не для публикации.', 'source':'Тест', 'sourceUrl':'https://example.com/fixture','verifiedAt':'2026-01-01','factKey':'validator-test-fixture', 'mode':'general'}
 
 class BankTests(unittest.TestCase):
+    def test_modes(self):
+        mapping = json.loads((ROOT / 'question-modes.json').read_text(encoding='utf-8'))
+        resolved = resolve_modes(BANK, mapping)
+        self.assertEqual(len(resolved), len(BANK))
+        self.assertEqual({record['id'] for record in resolved}, {record['id'] for record in BANK})
+        self.assertGreater(sum(record['mode'] == 'nostalgia' for record in resolved), 0)
+        self.assertGreater(sum(record['mode'] == 'modern' for record in resolved), 0)
+        self.assertEqual(resolve_modes(BANK + [dict(NEW, mode='modern')], mapping)[-1]['mode'], 'modern')
+        with self.assertRaises(ValueError):
+            resolve_modes(BANK, {'q999999': 'modern'})
+    def test_reject_missing_or_invalid_mode(self):
+        missing = dict(NEW)
+        missing.pop('mode')
+        with self.assertRaises(ValueError):
+            validate(BANK + [missing], BANK)
+        for mode in ('mixed', 'other', ['modern']):
+            with self.assertRaises(ValueError):
+                validate(BANK + [dict(NEW, mode=mode)], BANK)
     def test_existing(self):
         validate(BANK)
     def test_append(self):

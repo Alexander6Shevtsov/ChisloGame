@@ -1,0 +1,680 @@
+    "use strict";
+    const questionBank = JSON.parse(document.getElementById("question-data").textContent);
+    const storageKey = "chislo_guess_v2";
+    const defaultState = () => ({ setupNames: [""], roundChoice: 20, seenQuestionIds: [], session: null });
+    const root = document.getElementById("root");
+    const questionLookup = new Map(questionBank.map((question) => [question.id, question]));
+    const numberFormatter = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 5 });
+    let state = loadState();
+    let storageAvailable = true;
+    let fireworksController = null;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
+    }
+    function loadState() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if (!stored || !Array.isArray(stored.seenQuestionIds)) return defaultState();
+        const fresh = defaultState();
+        fresh.seenQuestionIds = [...new Set(stored.seenQuestionIds.filter((id) => questionLookup.has(id)))];
+        fresh.setupNames = Array.isArray(stored.setupNames) ? stored.setupNames.slice(0, 12).map((name) => String(name).slice(0, 32)) : [""];
+        if (!fresh.setupNames.length) fresh.setupNames = [""];
+        fresh.roundChoice = [10, 20, 30, 0].includes(stored.roundChoice) ? stored.roundChoice : 20;
+        const session = stored.session;
+        if (session && Array.isArray(session.players) && session.players.length >= 2 && session.players.length <= 12 && Array.isArray(session.questionIds) && session.questionIds.length && Number.isInteger(session.position) && session.position >= 0 && session.position <= session.questionIds.length && session.questionIds.every((id) => questionLookup.has(id)) && Array.isArray(session.history)) {
+          fresh.session = session;
+          fresh.session.finished = Boolean(session.finished) || session.position >= session.questionIds.length;
+          fresh.session.flipped = Boolean(session.flipped);
+          const validPlayerIds = new Set(session.players.map((player) => player.id));
+          fresh.session.selectedWinnerIds = Array.isArray(session.selectedWinnerIds)
+            ? [...new Set(session.selectedWinnerIds.filter((playerId) => validPlayerIds.has(playerId)))]
+            : [];
+        }
+        return fresh;
+      } catch (error) { return defaultState(); }
+    }
+    function saveState() {
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); storageAvailable = true; }
+      catch (error) { storageAvailable = false; }
+    }
+    function remainingCount() { return questionBank.length - state.seenQuestionIds.length; }
+    function shuffleQuestions(identifiers) {
+      const shuffled = [...identifiers];
+      for (let index = shuffled.length - 1; index > 0; index--) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+      }
+      return shuffled;
+    }
+    function commonHeader(showSetupButton = false) {
+      return `<header class="topbar"><div class="branding"><span class="brand-mark" aria-hidden="true">?</span><span>ЧИСЛО<span style="color:var(--accent)">?</span></span></div><div class="top-actions">${showSetupButton ? '<button type="button" class="muted-button" id="leave-button">К игрокам</button>' : ''}<button type="button" class="muted-button" id="backup-button">Сохранения</button><button type="button" class="muted-button" id="rules-button">Правила</button></div></header>`;
+    }
+    function showConfirmation({ title, message, confirmText, onConfirm, destructive = false }) {
+      if (document.getElementById("confirmation-overlay")) return;
+      const previousFocus = document.activeElement;
+      const overlay = document.createElement("div");
+      overlay.className = "overlay";
+      overlay.id = "confirmation-overlay";
+      overlay.innerHTML = `<section class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmation-title" aria-describedby="confirmation-message"><h2 id="confirmation-title">${escapeHtml(title)}</h2><p class="confirm-message" id="confirmation-message">${escapeHtml(message)}</p><div class="confirm-actions"><button type="button" class="secondary-button" id="confirmation-cancel">Отмена</button><button type="button" class="primary-button ${destructive ? "danger-button" : ""}" id="confirmation-accept">${escapeHtml(confirmText)}</button></div></section>`;
+      document.body.append(overlay);
+      const closeDialog = () => {
+        overlay.remove();
+        document.removeEventListener("keydown", handleKeyboard);
+        if (previousFocus?.isConnected) previousFocus.focus();
+      };
+      const handleKeyboard = (event) => {
+        if (event.key === "Escape") { event.preventDefault(); closeDialog(); }
+        if (event.key === "Tab") {
+          const buttons = [...overlay.querySelectorAll("button")];
+          const firstButton = buttons[0];
+          const lastButton = buttons[buttons.length - 1];
+          if (event.shiftKey && document.activeElement === firstButton) { event.preventDefault(); lastButton.focus(); }
+          else if (!event.shiftKey && document.activeElement === lastButton) { event.preventDefault(); firstButton.focus(); }
+        }
+      };
+      document.getElementById("confirmation-cancel").addEventListener("click", closeDialog);
+      document.getElementById("confirmation-accept").addEventListener("click", () => { closeDialog(); onConfirm(); });
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) closeDialog(); });
+      document.addEventListener("keydown", handleKeyboard);
+      document.getElementById("confirmation-cancel").focus();
+    }
+    function attachHeader() {
+      document.getElementById("rules-button")?.addEventListener("click", showRules);
+      document.getElementById("backup-button")?.addEventListener("click", showBackupDialog);
+      document.getElementById("share-game-button")?.addEventListener("click", shareGame);
+      document.getElementById("install-game-button")?.addEventListener("click", showInstallGuide);
+      document.getElementById("leave-button")?.addEventListener("click", () => {
+        showConfirmation({
+          title: "Вернуться к игрокам?",
+          message: "Текущая партия завершится, её очки будут сброшены. Уже показанные вопросы останутся в истории.",
+          confirmText: "К игрокам",
+          destructive: true,
+          onConfirm: () => {
+            if (state.session) state.setupNames = state.session.players.map((player) => player.name);
+            state.session = null;
+            saveState();
+            renderHome();
+          }
+        });
+      });
+    }
+    function renderHome() {
+      stopFireworks();
+      root.innerHTML = `${commonHeader()}<section class="home-layout"><div class="hero"><div class="eyebrow">Викторина для компании</div><h1>УГАДАЙ <em>ЧИСЛО.</em></h1><p class="hero-description">Сколько весит синий кит? Когда изобрели транзистор? <strong>Точный ответ знать не нужно.</strong> Побеждает тот, кто оказался ближе всех!</p><div class="feature-list"><span class="feature-chip">✦ ${questionBank.length} вопросов</span><span class="feature-chip">◈ ${new Set(questionBank.map((question) => question.category)).size} тем</span><span class="feature-chip">◎ Одно устройство</span><span class="feature-chip">↗ Без интернета</span></div><div class="decorative-number" aria-hidden="true">42?</div></div><section class="panel" aria-labelledby="setup-heading"><div class="panel-heading"><h2 id="setup-heading">Кто играет?</h2><span class="subtle" id="player-count" style="font-size:13px;font-weight:800"></span></div><p class="panel-text">Добавляйте участников и записывайте имена. Ответы обсуждаются вслух — устройство одно на всех.</p><div id="player-fields"></div><button type="button" class="add-player" id="add-player">＋ Добавить игрока</button><div class="setup-divider"></div><span class="select-label">Сколько раундов играем?</span><div class="round-choices" id="round-choices"><button type="button" class="round-choice" data-rounds="10">10</button><button type="button" class="round-choice" data-rounds="20">20</button><button type="button" class="round-choice" data-rounds="30">30</button><button type="button" class="round-choice" data-rounds="0">Все</button></div><button type="button" class="primary-button" id="start-button" hidden>Начать игру <span aria-hidden="true">→</span></button><p class="validation-note" id="validation-note" role="status"></p><div class="history-info">Осталось новых вопросов: <strong id="remaining-count">${remainingCount()}</strong> из ${questionBank.length}<div><button class="text-button" type="button" id="reset-history">Сбросить историю вопросов</button></div></div></section></section>
+        <section class="site-intro" aria-labelledby="website-about-heading">
+          <h2 id="website-about-heading">Правила за 30 секунд</h2>
+          <div class="feature-grid">
+            <div class="feature-card"><strong>01 · Обсудите число</strong><p>Каждый называет приблизительный ответ. Вводить ответы в телефон не нужно.</p></div>
+            <div class="feature-card"><strong>02 · Откройте карточку</strong><p>Переверните вопрос, узнайте правильное число и интересный факт.</p></div>
+            <div class="feature-card"><strong>03 · Начислите очки</strong><p>Отметьте одного или нескольких игроков. Каждый выбранный получит 1 балл.</p></div>
+          </div>
+          <footer class="site-footer">
+            <span>ЧИСЛО? · v1.4 · ${questionBank.length} оригинально сформулированных вопросов · Прогресс хранится в вашем браузере.</span>
+            <div class="site-footer-actions"><button class="secondary-button" type="button" id="share-game-button">Поделиться</button><button class="secondary-button" type="button" id="install-game-button">На экран «Домой»</button></div>
+          </footer>
+        </section>`;
+      attachHeader();
+      renderPlayerFields();
+      document.getElementById("add-player").addEventListener("click", () => {
+        if (state.setupNames.length >= 12) return;
+        state.setupNames.push("");
+        saveState();
+        renderPlayerFields();
+        const inputs = [...document.querySelectorAll(".player-field input")];
+        inputs[inputs.length - 1]?.focus();
+      });
+      document.querySelectorAll(".round-choice").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.roundChoice = Number(button.dataset.rounds);
+          saveState();
+          drawRoundChoices();
+        });
+      });
+      document.getElementById("start-button").addEventListener("click", beginGame);
+      document.getElementById("reset-history").addEventListener("click", () => {
+        showConfirmation({
+          title: "Сбросить историю вопросов?",
+          message: "Все просмотренные вопросы снова смогут попадаться в будущих партиях.",
+          confirmText: "Сбросить историю",
+          destructive: true,
+          onConfirm: () => {
+            state.seenQuestionIds = [];
+            saveState();
+            renderHome();
+          }
+        });
+      });
+      drawRoundChoices();
+      updateStartButton();
+    }
+    function drawRoundChoices() {
+      document.querySelectorAll(".round-choice").forEach((button) => {
+        const selected = Number(button.dataset.rounds) === state.roundChoice;
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+    function renderPlayerFields() {
+      const container = document.getElementById("player-fields");
+      if (!container) return;
+      container.replaceChildren();
+      state.setupNames.forEach((playerName, index) => {
+        const field = document.createElement("div");
+        field.className = "player-field";
+        const marker = document.createElement("span");
+        marker.className = "number-marker";
+        marker.textContent = String(index + 1).padStart(2,"0");
+        const input = document.createElement("input");
+        input.type = "text";
+        input.autocomplete = "off";
+        input.maxLength = 32;
+        input.placeholder = `Имя игрока ${index + 1}`;
+        input.setAttribute("aria-label", `Имя игрока ${index + 1}`);
+        input.value = playerName;
+        input.addEventListener("input", () => { state.setupNames[index] = input.value; saveState(); updateStartButton(); });
+        field.append(marker,input);
+        if (state.setupNames.length > 1) {
+          const removeButton = document.createElement("button");
+          removeButton.className = "remove-player";
+          removeButton.type = "button";
+          removeButton.textContent = "×";
+          removeButton.setAttribute("aria-label", `Удалить игрока ${index + 1}`);
+          removeButton.addEventListener("click", () => { state.setupNames.splice(index,1); saveState(); renderPlayerFields(); });
+          field.append(removeButton);
+        }
+        container.append(field);
+      });
+      document.getElementById("add-player").disabled = state.setupNames.length >= 12;
+      document.getElementById("player-count").textContent = `${state.setupNames.length} / 12`;
+      updateStartButton();
+    }
+    function updateStartButton() {
+      const startButton = document.getElementById("start-button");
+      const note = document.getElementById("validation-note");
+      if (!startButton || !note) return;
+      const names = state.setupNames.map((name) => name.trim());
+      const hasEnough = names.length >= 2;
+      const hasEmpty = names.some((name) => !name);
+      const hasDuplicates = new Set(names.map((name) => name.toLocaleLowerCase("ru"))).size !== names.length;
+      startButton.hidden = !hasEnough;
+      startButton.disabled = !hasEnough || hasEmpty || hasDuplicates || remainingCount() <= 0;
+      note.textContent = !hasEnough ? "Добавьте ещё одного игрока, чтобы начать." : hasEmpty ? "Введите имена всех игроков." : hasDuplicates ? "У игроков должны быть разные имена." : remainingCount() === 0 ? "Все вопросы пройдены. Сбросьте историю, чтобы сыграть снова." : "Каждому выбранному победителю раунда начисляется 1 балл.";
+    }
+    function beginGame() {
+      const names = state.setupNames.map((name) => name.trim());
+      if (names.length < 2 || names.some((name) => !name) || new Set(names.map((name) => name.toLocaleLowerCase("ru"))).size !== names.length) return;
+      const unseen = questionBank.filter((question) => !state.seenQuestionIds.includes(question.id)).map((question) => question.id);
+      if (!unseen.length) { renderHome(); return; }
+      const selectedCount = state.roundChoice === 0 ? unseen.length : Math.min(state.roundChoice, unseen.length);
+      state.session = {
+        players: names.map((name,index) => ({ id:`player-${index + 1}`,name,points:0 })),
+        questionIds:shuffleQuestions(unseen).slice(0,selectedCount), position:0, flipped:false, finished:false, selectedWinnerIds:[], history:[]
+      };
+      markCurrentSeen();
+      saveState();
+      renderGame();
+    }
+    function markCurrentSeen() {
+      const session = state.session;
+      const questionId = session?.questionIds[session.position];
+      if (questionId && !state.seenQuestionIds.includes(questionId)) state.seenQuestionIds.push(questionId);
+    }
+    function orderedPlayers() {
+      return [...state.session.players].sort((first,second) => second.points - first.points || first.name.localeCompare(second.name,"ru"));
+    }
+    function renderGame() {
+      stopFireworks();
+      if (!state.session) { renderHome(); return; }
+      const session = state.session;
+      if (session.finished || session.position >= session.questionIds.length) { renderEnd(); return; }
+      const currentQuestion = questionLookup.get(session.questionIds[session.position]);
+      if (!currentQuestion) { session.finished = true; saveState(); renderEnd(); return; }
+      const progressPercent = Math.round(((session.position + 1) / session.questionIds.length) * 100);
+      const scoreboardHtml = orderedPlayers().map((player,index) => `<div class="score-pill" title="${escapeHtml(player.name)}"><div class="score-avatar">${escapeHtml(player.name.slice(0,1).toUpperCase())}</div><div style="min-width:0"><div class="score-name">${escapeHtml(player.name)}</div><div class="score-value">${player.points} <span style="font-size:10px;color:#bccbb0">${player.points === 1 ? "балл" : player.points < 5 && player.points > 1 ? "балла" : "баллов"}</span></div></div></div>`).join("");
+      const winnerIds = Array.isArray(session.selectedWinnerIds) ? session.selectedWinnerIds : [];
+      const winnersHtml = session.players.map((player) => {
+        const selected = winnerIds.includes(player.id);
+        return `<button type="button" class="winner-button ${selected ? "is-selected" : ""}" aria-pressed="${selected}" data-winner="${escapeHtml(player.id)}"><span class="score-avatar">${escapeHtml(player.name.slice(0,1).toUpperCase())}</span><span style="min-width:0;flex:1"><strong>${escapeHtml(player.name)}</strong><small class="choice-hint">${selected ? "Получит 1 балл" : "Выбрать игрока"}</small></span><span class="selection-indicator" aria-hidden="true">✓</span></button>`;
+      }).join("");
+      root.innerHTML = `${commonHeader(true)}<section class="game-center"><div class="game-heading"><div><div class="eyebrow">Думайте, прикидывайте, спорьте</div><h1>Вопрос ${session.position + 1} <span class="subtle" style="font-size:.65em">/ ${session.questionIds.length}</span></h1></div><div class="game-counter">Новых осталось: ${remainingCount()}</div></div><div class="progress-track" role="progressbar" aria-valuenow="${session.position+1}" aria-valuemin="0" aria-valuemax="${session.questionIds.length}" aria-label="Прогресс партии"><div class="progress-fill" style="width:${progressPercent}%"></div></div><div class="scoreboard" aria-label="Счёт игроков">${scoreboardHtml}</div><div class="card-topline"><span class="category-chip">${escapeHtml(currentQuestion.category)}</span><span class="card-small-note">Карточка ${session.position + 1}</span></div><div class="flip-stage ${session.flipped ? "is-flipped" : ""}" id="flip-stage"><div class="flip-inner"><article class="flip-face flip-front" aria-hidden="${session.flipped}"><div class="face-label">ВОПРОС · УГАДАЙТЕ ПРИБЛИЗИТЕЛЬНО</div><div class="question-content">${escapeHtml(currentQuestion.question)}</div><div class="front-footnote">Обсудите ответы вслух. <strong>Кто назовёт число ближе?</strong></div></article><article class="flip-face flip-back" aria-hidden="${!session.flipped}"><div class="face-label">ПРАВИЛЬНЫЙ ОТВЕТ</div><div><span class="answer-value">${numberFormatter.format(currentQuestion.answer)}</span><span class="answer-unit">${escapeHtml(currentQuestion.unit)}</span><p class="answer-context">${escapeHtml(currentQuestion.fact)}</p>${currentQuestion.sourceUrl && session.flipped ? `<a class="answer-source" href="${escapeHtml(currentQuestion.sourceUrl)}" target="_blank" rel="noopener noreferrer">Источник: ${escapeHtml(currentQuestion.source)}</a>` : currentQuestion.sourceUrl ? `<a class="answer-source" tabindex="-1" href="${escapeHtml(currentQuestion.sourceUrl)}" target="_blank" rel="noopener noreferrer">Источник: ${escapeHtml(currentQuestion.source)}</a>` : ""}</div><div class="front-footnote">Если несколько игроков ответили одинаково близко, отметьте всех.</div></article></div></div><div class="game-controls"><button type="button" class="primary-button" id="reveal-button" ${session.flipped ? 'hidden' : ''}>Показать ответ <span aria-hidden="true">↻</span></button><button type="button" class="secondary-button" id="skip-button">Пропустить ↗</button></div><section class="winner-panel" id="winner-panel" ${session.flipped ? '' : 'hidden'}><h2>🏆 Кто ответил ближе?</h2><p>Отметьте <strong>одного или нескольких</strong> игроков. Каждый получит <strong>1 балл</strong>.</p><div class="winner-grid">${winnersHtml}</div><div class="award-actions"><span class="selected-count" id="selected-winners-count" role="status">Выбрано: ${winnerIds.length}</span><button type="button" class="primary-button" id="award-points-button" ${winnerIds.length ? '' : 'disabled'}>Начислить по 1 баллу и дальше <span aria-hidden="true">→</span></button></div></section><p class="game-footnote">${session.history.length ? '<button type="button" class="text-button" id="undo-button">↶ Отменить предыдущий результат</button>' : 'Можно пропустить вопрос без начисления очков.'}<span aria-hidden="true" style="padding:0 5px"> · </span><button type="button" class="text-button" id="finish-button">Завершить партию</button></p></section>`;
+      attachHeader();
+      document.getElementById("reveal-button")?.addEventListener("click", showAnswer);
+      document.getElementById("skip-button").addEventListener("click", () => advanceRound([],true));
+      document.querySelectorAll(".winner-button").forEach((button) => button.addEventListener("click", () => toggleWinnerSelection(button.dataset.winner)));
+      document.getElementById("award-points-button").addEventListener("click", awardSelectedWinners);
+      document.getElementById("undo-button")?.addEventListener("click", undoRound);
+      document.getElementById("finish-button")?.addEventListener("click", endGameEarly);
+      window.scrollTo({ top:0,behavior:"auto" });
+    }
+    function showAnswer() {
+      if (!state.session || state.session.finished || state.session.flipped) return;
+      state.session.flipped = true;
+      saveState();
+      const flipStage = document.getElementById("flip-stage");
+      flipStage.classList.add("is-flipped");
+      flipStage.querySelector(".flip-front").setAttribute("aria-hidden","true");
+      flipStage.querySelector(".flip-back").setAttribute("aria-hidden","false");
+      document.getElementById("reveal-button").hidden = true;
+      document.getElementById("winner-panel").hidden = false;
+      document.querySelector(".answer-source")?.removeAttribute("tabindex");
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        document.getElementById("winner-panel").scrollIntoView({behavior:"smooth",block:"nearest"});
+      }
+    }
+    function toggleWinnerSelection(playerId) {
+      const session = state.session;
+      if (!session || session.finished || !session.flipped) return;
+      if (!session.players.some((player) => player.id === playerId)) return;
+      if (!Array.isArray(session.selectedWinnerIds)) session.selectedWinnerIds = [];
+      const selectedWinners = session.selectedWinnerIds;
+      session.selectedWinnerIds = selectedWinners.includes(playerId)
+        ? selectedWinners.filter((selectedId) => selectedId !== playerId)
+        : [...selectedWinners, playerId];
+      const selectionCount = session.selectedWinnerIds.length;
+      document.querySelectorAll(".winner-button").forEach((button) => {
+        const selected = session.selectedWinnerIds.includes(button.dataset.winner);
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+        button.querySelector(".choice-hint").textContent = selected ? "Получит 1 балл" : "Выбрать игрока";
+      });
+      document.getElementById("selected-winners-count").textContent = `Выбрано: ${selectionCount}`;
+      document.getElementById("award-points-button").disabled = selectionCount === 0;
+      saveState();
+    }
+    function awardSelectedWinners() {
+      const session = state.session;
+      if (!session || session.finished || !session.flipped || !session.selectedWinnerIds?.length) return;
+      const confirmButton = document.getElementById("award-points-button");
+      if (confirmButton.disabled) return;
+      confirmButton.disabled = true;
+      advanceRound([...session.selectedWinnerIds], false);
+    }
+    function advanceRound(winnerIds, skipped) {
+      const session = state.session;
+      if (!session || session.finished || (!skipped && !session.flipped)) return;
+      const validPlayerIds = new Set(session.players.map((player) => player.id));
+      const uniqueWinnerIds = skipped ? [] : [...new Set(winnerIds)];
+      if (!skipped && (!uniqueWinnerIds.length || !uniqueWinnerIds.every((playerId) => validPlayerIds.has(playerId)))) return;
+      session.players.forEach((player) => {
+        if (uniqueWinnerIds.includes(player.id)) player.points += 1;
+      });
+      session.history.push({position:session.position,winnerIds:uniqueWinnerIds,skipped});
+      session.position++;
+      session.flipped = false;
+      session.selectedWinnerIds = [];
+      if (session.position >= session.questionIds.length) session.finished = true;
+      else markCurrentSeen();
+      saveState();
+      if (session.finished) renderEnd(); else renderGame();
+    }
+    function undoRound() {
+      const session = state.session;
+      if (!session || !session.history.length) return;
+      const previous = session.history.pop();
+      const previousWinnerIds = Array.isArray(previous.winnerIds)
+        ? [...new Set(previous.winnerIds)]
+        : (previous.winnerId ? [previous.winnerId] : []);
+      session.players.forEach((player) => {
+        if (previousWinnerIds.includes(player.id)) player.points = Math.max(0, player.points - 1);
+      });
+      session.position = previous.position;
+      session.finished = false;
+      session.flipped = true;
+      session.selectedWinnerIds = previousWinnerIds;
+      saveState();
+      renderGame();
+    }
+    function endGameEarly() {
+      if (!state.session || state.session.finished) return;
+      showConfirmation({
+        title: "Завершить партию?",
+        message: "Вы увидите итоговый счёт. За текущий неоценённый вопрос баллы не начисляются.",
+        confirmText: "Показать результаты",
+        onConfirm: () => {
+          state.session.finished = true;
+          saveState();
+          renderEnd();
+        }
+      });
+    }
+    function stopFireworks() {
+      if (!fireworksController) return;
+      fireworksController.stop();
+      fireworksController = null;
+    }
+    function startFireworks() {
+      if (fireworksController) return;
+      const canvas = document.createElement("canvas");
+      canvas.className = "victory-fireworks";
+      canvas.setAttribute("aria-hidden", "true");
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      const palette = ["#d8ff6a", "#b58aff", "#ffb77a", "#79d8ff", "#ff8793", "#ffffff"];
+      let viewportWidth = 0;
+      let viewportHeight = 0;
+      let particles = [];
+      let rockets = [];
+      let frameRequest = null;
+      let lastFrameTime = 0;
+      let nextLaunchTime = 0;
+      let launchCount = 0;
+      root.classList.add("has-fireworks");
+      document.body.insertBefore(canvas, root);
+      function resizeCanvas() {
+        viewportWidth = canvas.clientWidth;
+        viewportHeight = canvas.clientHeight;
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(viewportWidth * pixelRatio));
+        canvas.height = Math.max(1, Math.round(viewportHeight * pixelRatio));
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        particles = [];
+        rockets = [];
+        nextLaunchTime = 0;
+      }
+      function launchRocket() {
+        const side = launchCount++ % 2 === 0 ? 1 : -1;
+        const centerX = viewportWidth * (0.5 + side * (0.27 + Math.random() * 0.13));
+        const targetY = viewportHeight * (0.12 + Math.random() * 0.28);
+        rockets.push({horizontal:centerX, vertical:viewportHeight + 10, targetY,
+          speed: Math.max(380, viewportHeight * 1.15), color:palette[Math.floor(Math.random()*palette.length)]});
+      }
+      function burstRocket(rocket) {
+        const amount = viewportWidth < 600 ? 34 : 50;
+        const scale = Math.min(1, Math.max(0.65, viewportWidth / 700));
+        for (let index = 0; index < amount; index++) {
+          const angle = index / amount * Math.PI * 2 + Math.random() * 0.16;
+          const speed = (65 + Math.random() * 135) * scale;
+          const lifetime = 0.95 + Math.random() * 0.75;
+          particles.push({horizontal:rocket.horizontal, vertical:rocket.vertical,
+            velocityX:Math.cos(angle)*speed, velocityY:Math.sin(angle)*speed,
+            lifetime, remaining:lifetime, color:index % 5 === 0 ? "#ffffff" : rocket.color,
+            size:1.2 + Math.random() * 0.9});
+        }
+        if (particles.length > 300) particles.splice(0, particles.length - 300);
+      }
+      function drawFrame(timestamp) {
+        frameRequest = null;
+        if (document.hidden || !canvas.isConnected) return;
+        const elapsed = lastFrameTime ? Math.min((timestamp - lastFrameTime) / 1000, 0.045) : 0;
+        lastFrameTime = timestamp;
+        context.clearRect(0, 0, viewportWidth, viewportHeight);
+        if (timestamp >= nextLaunchTime) {
+          launchRocket();
+          nextLaunchTime = timestamp + 640 + Math.random()*420;
+        }
+        context.lineCap = "round";
+        rockets = rockets.filter((rocket) => {
+          rocket.vertical -= rocket.speed * elapsed;
+          if (rocket.vertical <= rocket.targetY) {
+            rocket.vertical = rocket.targetY;
+            burstRocket(rocket);
+            return false;
+          }
+          context.globalAlpha = 0.75;
+          context.strokeStyle = rocket.color;
+          context.lineWidth = 2;
+          context.beginPath();
+          context.moveTo(rocket.horizontal, rocket.vertical);
+          context.lineTo(rocket.horizontal, rocket.vertical + 20);
+          context.stroke();
+          return true;
+        });
+        particles = particles.filter((particle) => {
+          particle.remaining -= elapsed;
+          if (particle.remaining <= 0) return false;
+          const previousX = particle.horizontal;
+          const previousY = particle.vertical;
+          particle.velocityX *= Math.exp(-1.25 * elapsed);
+          particle.velocityY = particle.velocityY * Math.exp(-1.25 * elapsed) + 60 * elapsed;
+          particle.horizontal += particle.velocityX * elapsed;
+          particle.vertical += particle.velocityY * elapsed;
+          context.globalAlpha = Math.min(0.8, particle.remaining / particle.lifetime);
+          context.strokeStyle = particle.color;
+          context.lineWidth = particle.size;
+          context.beginPath();
+          context.moveTo(previousX - particle.velocityX * 0.035, previousY - particle.velocityY * 0.035);
+          context.lineTo(particle.horizontal, particle.vertical);
+          context.stroke();
+          return true;
+        });
+        context.globalAlpha = 1;
+        frameRequest = window.requestAnimationFrame(drawFrame);
+      }
+      function pauseAnimation() {
+        if (frameRequest !== null) window.cancelAnimationFrame(frameRequest);
+        frameRequest = null;
+        lastFrameTime = 0;
+      }
+      function resumeAnimation() {
+        if (document.hidden || frameRequest !== null) return;
+        nextLaunchTime = 0;
+        frameRequest = window.requestAnimationFrame(drawFrame);
+      }
+      function handleVisibility() {
+        if (document.hidden) pauseAnimation(); else resumeAnimation();
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      document.addEventListener("visibilitychange", handleVisibility);
+      fireworksController = { stop() {
+        pauseAnimation();
+        window.removeEventListener("resize", resizeCanvas);
+        document.removeEventListener("visibilitychange", handleVisibility);
+        canvas.remove();
+        root.classList.remove("has-fireworks");
+      }};
+      resumeAnimation();
+    }
+    function renderEnd() {
+      stopFireworks();
+      if (!state.session) { renderHome(); return; }
+      const session = state.session;
+      const players = orderedPlayers();
+      const winningScore = players[0]?.points ?? 0;
+      const champions = players.filter((player) => player.points === winningScore);
+      const winnerTitle = champions.length > 1 ? "Ничья!" : `Победил ${escapeHtml(champions[0].name)}!`;
+      const winnerInfo = champions.length > 1 ? `Первое место разделили: ${champions.map((player) => escapeHtml(player.name)).join(", ")}.` : `Лучший результат — ${winningScore} ${winningScore === 1 ? "балл" : "баллов"}.`;
+      root.innerHTML = `${commonHeader()}<section class="end-layout"><div class="trophy-icon">🏆</div><div class="eyebrow">Игра завершена</div><h1>${winnerTitle}</h1><p class="end-subtitle">${winnerInfo} Отличная партия — теперь вы знаете ещё больше удивительных чисел.</p><div class="end-stats"><span>✦ Раундов сыграно: ${session.history.length}</span><span>↗ Пропущено: ${session.history.filter((entry) => entry.skipped).length}</span><span>◈ Новых вопросов осталось: ${remainingCount()}</span></div><div class="results-board">${players.map((player,index) => `<div class="result-line"><span class="result-rank">${index+1}.</span><span class="score-avatar">${escapeHtml(player.name.slice(0,1).toUpperCase())}</span><span class="result-name">${escapeHtml(player.name)}</span><span class="result-points">${player.points}</span></div>`).join("")}</div><div class="end-actions"><button class="primary-button" id="play-again" type="button">Ещё партия <span aria-hidden="true">→</span></button><button class="secondary-button" id="change-players" type="button">Изменить игроков</button>${session.history.length ? '<button class="muted-button" id="undo-last" type="button">↶ Исправить последний результат</button>' : ''}${remainingCount() === 0 ? '<button class="muted-button" id="reset-exhausted" type="button">Сбросить историю всех вопросов</button>' : ''}<button class="muted-button fireworks-toggle" id="fireworks-toggle" type="button" aria-pressed="false">Включить салют</button></div></section>`;
+      attachHeader();
+      const fireworksToggle = document.getElementById("fireworks-toggle");
+      const updateFireworksToggle = () => {
+        const running = Boolean(fireworksController);
+        fireworksToggle.textContent = running ? "Выключить салют" : "Включить салют";
+        fireworksToggle.setAttribute("aria-pressed", String(running));
+      };
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) startFireworks();
+      updateFireworksToggle();
+      fireworksToggle.addEventListener("click", () => {
+        if (fireworksController) stopFireworks(); else startFireworks();
+        updateFireworksToggle();
+      });
+      document.getElementById("change-players").addEventListener("click", () => {
+        state.setupNames = session.players.map((player) => player.name);
+        state.session = null;
+        saveState();
+        renderHome();
+      });
+      document.getElementById("play-again").addEventListener("click", () => {
+        state.setupNames = session.players.map((player) => player.name);
+        state.session = null;
+        saveState();
+        if (remainingCount() === 0) { renderHome(); return; }
+        beginGame();
+      });
+      document.getElementById("undo-last")?.addEventListener("click",undoRound);
+      document.getElementById("reset-exhausted")?.addEventListener("click", () => {
+        showConfirmation({
+          title: "Начать с чистой колоды?",
+          message: "Все вопросы просмотрены. После сброса они смогут повторяться в новых партиях.",
+          confirmText: "Обновить колоду",
+          onConfirm: () => {
+            state.seenQuestionIds = [];
+            state.session = null;
+            saveState();
+            renderHome();
+          }
+        });
+      });
+    }
+    function showRules() {
+      if (document.getElementById("rules-overlay")) return;
+      const overlay = document.createElement("div");
+      overlay.className = "overlay";
+      overlay.id = "rules-overlay";
+      overlay.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-labelledby="rules-heading"><h2 id="rules-heading">Как играть?</h2><p><strong>Главное правило:</strong> побеждает игрок, чьё число ближе к правильному. Можно назвать число как больше, так и меньше ответа.</p><ul><li>Введите имена как минимум двух игроков и выберите длину партии.</li><li>Один участник читает вопрос вслух. Все называют свои числовые ответы.</li><li>Нажмите «Показать ответ»: карточка перевернётся.</li><li>Самостоятельно определите, кто был ближе. Отметьте одного или нескольких игроков, затем нажмите «Начислить». Каждый выбранный получит <strong>1 балл</strong>.</li><li>Если вопрос не нравится, нажмите «Пропустить» — баллы не начисляются.</li><li>Ни одна карточка не повторяется между партиями, пока не закончатся все ${questionBank.length} вопросов. После этого историю можно сбросить.</li></ul><p>В игре ${questionBank.length} оригинально сформулированных вопросов на основе общедоступных фактов. Для величин с округлением указан приблизительный ответ. Часть научных величин можно уточнить в <a href="https://science.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA</a> и <a href="https://oceanservice.noaa.gov/" target="_blank" rel="noopener noreferrer">NOAA</a>.</p><p class="subtle">Прогресс сохраняется на этом устройстве в браузере, если разрешено локальное хранение данных. Для игры интернет не нужен.</p><div class="modal-footer"><button type="button" class="primary-button" id="close-rules" style="width:auto;min-width:150px">Понятно</button></div></section>`;
+      document.body.append(overlay);
+      const closeModal = () => { overlay.remove(); document.removeEventListener("keydown", handleEscape); };
+      const handleEscape = (event) => { if (event.key === "Escape") closeModal(); };
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) closeModal(); });
+      document.getElementById("close-rules").addEventListener("click",closeModal);
+      document.addEventListener("keydown",handleEscape);
+      document.getElementById("close-rules").focus();
+    }
+
+    function notifyUser(message) {
+      document.querySelector(".info-toast")?.remove();
+      const toast = document.createElement("div");
+      toast.className = "info-toast";
+      toast.setAttribute("role", "status");
+      toast.textContent = message;
+      document.body.append(toast);
+      window.setTimeout(() => toast.remove(), 3300);
+    }
+    function showShareLink() {
+      const overlay = document.createElement("div");
+      overlay.className = "overlay";
+      overlay.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-labelledby="share-heading"><h2 id="share-heading">Ссылка на игру</h2><p>Скопируйте адрес и отправьте друзьям.</p><input class="copy-field" id="site-link-input" readonly value="${escapeHtml(window.location.origin + window.location.pathname)}"><div class="modal-footer"><button type="button" id="close-share-dialog" class="primary-button">Готово</button></div></section>`;
+      document.body.append(overlay);
+      const closeDialog = () => overlay.remove();
+      document.getElementById("close-share-dialog").addEventListener("click", closeDialog);
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) closeDialog(); });
+      const linkInput = document.getElementById("site-link-input");
+      linkInput.focus();
+      linkInput.select();
+    }
+    async function shareGame() {
+      const sharedUrl = window.location.origin + window.location.pathname;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title:"ЧИСЛО? — угадай ближе всех", text:"Сыграем в числовую викторину?", url:sharedUrl });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      if (navigator.clipboard?.writeText) {
+        try { await navigator.clipboard.writeText(sharedUrl); notifyUser("Ссылка скопирована!"); return; }
+        catch (error) { /* Editable fallback is shown below. */ }
+      }
+      showShareLink();
+    }
+    function showInstallGuide() {
+      const overlay = document.createElement("div");
+      overlay.className = "overlay";
+      overlay.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-labelledby="install-heading"><h2 id="install-heading">Добавить игру на экран «Домой»</h2><p><strong>iPad и iPhone:</strong> откройте игру в Safari, нажмите «Поделиться» и выберите «На экран Домой».</p><p><strong>Android:</strong> откройте игру в Chrome, нажмите меню и выберите «Установить приложение» или «Добавить на главный экран».</p><p>После первой успешной загрузки игра сможет работать и без интернета на этом устройстве. Счёт и история вопросов сохраняются только в браузере, в котором вы играете.</p><div class="modal-footer"><button type="button" id="install-close" class="primary-button">Понятно</button></div></section>`;
+      document.body.append(overlay);
+      const closeDialog = () => overlay.remove();
+      document.getElementById("install-close").addEventListener("click", closeDialog);
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) closeDialog(); });
+      document.getElementById("install-close").focus();
+    }
+
+    function validateBackup(payload) {
+      if (payload?.format !== "chislo-save" || payload.schema !== 1) throw new Error("Неподдерживаемый формат сохранения.");
+      const saved = payload.state;
+      const uniqueArray = (values) => Array.isArray(values) && new Set(values).size === values.length;
+      const validName = (name) => typeof name === "string" && name.length <= 32;
+      const validQuestionIds = (values) => uniqueArray(values) && values.every((identifier) => questionLookup.has(identifier));
+      if (!saved || !Array.isArray(saved.setupNames) || saved.setupNames.length < 1 || saved.setupNames.length > 12 || !saved.setupNames.every(validName) || ![0,10,20,30].includes(saved.roundChoice) || !validQuestionIds(saved.seenQuestionIds)) throw new Error("Сохранение повреждено или содержит вопросы из более новой версии.");
+      const restored = { setupNames: [...saved.setupNames], roundChoice: saved.roundChoice, seenQuestionIds: [...saved.seenQuestionIds], session: null };
+      if (saved.session === null) return restored;
+      const session = saved.session;
+      if (!session || !Array.isArray(session.players) || session.players.length < 2 || session.players.length > 12 || !session.players.every((player) => player && typeof player.id === "string" && /^player-\d+$/.test(player.id) && validName(player.name) && player.name.trim() && Number.isSafeInteger(player.points) && player.points >= 0) || !uniqueArray(session.players.map((player) => player.id)) || !uniqueArray(session.players.map((player) => player.name.trim().toLocaleLowerCase("ru")))) throw new Error("Некорректный список игроков.");
+      if (!validQuestionIds(session.questionIds) || !session.questionIds.length || !Number.isInteger(session.position) || session.position < 0 || session.position > session.questionIds.length || typeof session.finished !== "boolean" || typeof session.flipped !== "boolean" || (!session.finished && session.position >= session.questionIds.length) || !Array.isArray(session.history) || session.history.length !== session.position) throw new Error("Некорректное состояние партии.");
+      const playerIds = new Set(session.players.map((player) => player.id));
+      const validWinners = (values) => uniqueArray(values) && values.every((identifier) => playerIds.has(identifier));
+      const selectedWinnerIds = session.selectedWinnerIds ?? [];
+      if (!validWinners(selectedWinnerIds) || (!session.flipped && selectedWinnerIds.length)) throw new Error("Некорректный выбор победителей.");
+      const totals = new Map(session.players.map((player) => [player.id, 0]));
+      const history = session.history.map((entry, index) => {
+        const winners = entry?.winnerIds ?? (entry?.winnerId ? [entry.winnerId] : []);
+        if (!entry || entry.position !== index || typeof entry.skipped !== "boolean" || !validWinners(winners) || (entry.skipped ? winners.length !== 0 : winners.length === 0)) throw new Error("Некорректная история раундов.");
+        winners.forEach((identifier) => totals.set(identifier, totals.get(identifier) + 1));
+        return { position: index, winnerIds: [...winners], skipped: entry.skipped };
+      });
+      if (!session.players.every((player) => player.points === totals.get(player.id))) throw new Error("Очки не совпадают с историей раундов.");
+      restored.session = { players: session.players.map(({id,name,points}) => ({id,name,points})), questionIds: [...session.questionIds], position: session.position, finished: session.finished, flipped: session.flipped, selectedWinnerIds: [...selectedWinnerIds], history };
+      return restored;
+    }
+    function exportBackup() {
+      const payload = { format: "chislo-save", schema: 1, exportedAt: new Date().toISOString(), state };
+      const file = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const fileUrl = URL.createObjectURL(file);
+      const download = document.createElement("a");
+      download.href = fileUrl;
+      download.download = `chislo-save-${new Date().toISOString().slice(0,10)}.json`;
+      document.body.append(download);
+      download.click();
+      download.remove();
+      window.setTimeout(() => URL.revokeObjectURL(fileUrl), 30000);
+    }
+    function showBackupDialog() {
+      if (document.getElementById("backup-overlay")) return;
+      const previousFocus = document.activeElement;
+      const overlay = document.createElement("div");
+      overlay.id = "backup-overlay";
+      overlay.className = "overlay";
+      overlay.innerHTML = `<section class="modal" role="dialog" aria-modal="true" aria-labelledby="backup-heading"><h2 id="backup-heading">Сохранения игры</h2><p>Экспортируйте имена, очки, текущую партию и историю вопросов в JSON-файл. На другом устройстве или адресе сайта импортируйте этот файл.</p><p class="subtle">Файл содержит имена игроков. Он не отправляется на сервер. Импорт заменяет текущий прогресс.</p><div class="backup-actions"><button class="primary-button" type="button" id="backup-export">Скачать сохранение</button><label class="secondary-button backup-label" for="backup-file">Выбрать файл сохранения</label><input id="backup-file" type="file" accept=".json,application/json" class="backup-file"><p id="backup-status" role="status" class="subtle"></p><button class="secondary-button" type="button" id="backup-close">Закрыть</button></div></section>`;
+      document.body.append(overlay);
+      const closeDialog = () => { overlay.remove(); document.removeEventListener("keydown", handleEscape); if (previousFocus?.isConnected) previousFocus.focus(); };
+      const handleEscape = (event) => { if (event.key === "Escape" && !document.getElementById("confirmation-overlay")) closeDialog(); };
+      document.addEventListener("keydown", handleEscape);
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) closeDialog(); });
+      document.getElementById("backup-close").addEventListener("click", closeDialog);
+      document.getElementById("backup-export").addEventListener("click", exportBackup);
+      const fileInput = document.getElementById("backup-file");
+      const status = document.getElementById("backup-status");
+      fileInput.addEventListener("change", async () => {
+        const selectedFile = fileInput.files?.[0];
+        if (!selectedFile) return;
+        fileInput.value = "";
+        try {
+          if (selectedFile.size > 5 * 1024 * 1024) throw new Error("Файл слишком большой.");
+          const restored = validateBackup(JSON.parse(await selectedFile.text()));
+          if (!overlay.isConnected) return;
+          showConfirmation({title: "Заменить текущий прогресс?", message: "Текущие сохранения будут заменены данными из выбранного файла. Сначала скачайте резервную копию, если хотите их сохранить.", confirmText: "Импортировать", destructive: true, onConfirm: () => {
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(restored));
+              state = restored;
+              storageAvailable = true;
+              closeDialog();
+              initializeGame();
+              notifyUser("Сохранение восстановлено!");
+            } catch (error) { status.textContent = "Не удалось записать сохранение в браузер."; }
+          }});
+        } catch (error) { status.textContent = `Не удалось импортировать: ${error.message}`; }
+      });
+      document.getElementById("backup-close").focus();
+    }
+
+    function enableOfflineMode() {
+      if (!("serviceWorker" in navigator)) return;
+      if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+      const registerWorker = () => navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).catch(() => {});
+      if (document.readyState === "complete") registerWorker();
+      else window.addEventListener("load", registerWorker, { once: true });
+    }
+
+    function initializeGame() {
+      if (state.session) {
+        if (state.session.finished) renderEnd(); else renderGame();
+      } else renderHome();
+      saveState();
+    }
+    try { initializeGame(); enableOfflineMode(); }
+    catch (error) {
+      console.error("Ошибка запуска ЧИСЛО?", error);
+      root.innerHTML = `<section class="fallback-panel panel"><h1>Не удалось открыть игру</h1><p>Обновите страницу или откройте сайт в Safari. Прогресс сохранён на устройстве.</p><button class="primary-button" type="button" id="retry-page">Повторить попытку</button></section>`;
+      document.getElementById("retry-page").addEventListener("click", () => window.location.reload());
+    }

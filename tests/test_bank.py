@@ -1,0 +1,49 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from validate_bank import validate
+
+BANK = json.loads((ROOT / 'questions.json').read_text(encoding='utf-8'))
+NEW = {'id': f'q{len(BANK)+1:04d}', 'category':'Наука и измерения', 'question':'Какое число обозначено в тестовой карточке для проверки валидатора?', 'answer':42,'unit':'ед.', 'fact':'Это тестовая запись, не для публикации.', 'source':'Тест', 'sourceUrl':'https://example.com/fixture','verifiedAt':'2026-01-01','factKey':'validator-test-fixture'}
+
+class BankTests(unittest.TestCase):
+    def test_existing(self):
+        validate(BANK)
+    def test_append(self):
+        validate(BANK + [NEW], BANK)
+    def test_reject_modified(self):
+        changed = copy.deepcopy(BANK)
+        changed[0]['answer'] += 1
+        with self.assertRaises(ValueError):
+            validate(changed)
+    def test_reject_deletion(self):
+        with self.assertRaises(ValueError):
+            validate(BANK[:-1], BANK)
+    def test_reject_duplicate_question(self):
+        with self.assertRaises(ValueError):
+            validate(BANK + [dict(NEW, question=BANK[0]['question'].upper())])
+    def test_reject_duplicate_id(self):
+        with self.assertRaises(ValueError):
+            validate(BANK + [dict(NEW, id=BANK[0]['id'])])
+    def test_reject_missing_source(self):
+        with self.assertRaises(ValueError):
+            validate(BANK + [dict(NEW, sourceUrl='')])
+    def test_reject_non_number(self):
+        with self.assertRaises(ValueError):
+            validate(BANK + [dict(NEW, answer='42')])
+    def test_reject_changed_new_card(self):
+        previous = BANK + [NEW]
+        with self.assertRaises(ValueError):
+            validate(BANK + [dict(NEW, answer=43)], previous)
+    def test_reject_duplicate_fact_key(self):
+        second = dict(NEW, id=f'q{len(BANK)+2:04d}', question='Тест второй записи с повторяющимся ключом факта?')
+        with self.assertRaises(ValueError):
+            validate(BANK + [NEW, second])
+
+if __name__ == '__main__':
+    unittest.main()

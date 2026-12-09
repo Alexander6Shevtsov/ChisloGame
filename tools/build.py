@@ -1,0 +1,30 @@
+"""Сборка автономного HTML и PWA; исходники не меняются."""
+import hashlib
+import json
+import shutil
+from pathlib import Path
+from validate_bank import validate
+
+ROOT = Path(__file__).resolve().parents[1]
+DESTINATION = ROOT / 'dist'
+records = json.loads((ROOT / 'questions.json').read_text(encoding='utf-8'))
+validate(records)
+page = (ROOT / 'index.html').read_text(encoding='utf-8')
+stylesheet = (ROOT / 'styles.css').read_text(encoding='utf-8')
+script = (ROOT / 'game.js').read_text(encoding='utf-8')
+data = json.dumps(records, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+page = page.replace('__QUESTION_COUNT__', str(len(records)))
+page = page.replace('<link rel="stylesheet" href="./styles.css">', '<style>\n' + stylesheet + '</style>')
+page = page.replace('<script src="./game.js"></script>', '<script>\n' + script + '</script>')
+page = page.replace('__QUESTION_BANK__', data)
+assets = ['manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','share.png','robots.txt','_headers']
+worker = (ROOT / 'sw.js').read_text(encoding='utf-8')
+revision = hashlib.sha256(page.encode() + worker.encode() + b''.join((ROOT / asset).read_bytes() for asset in assets)).hexdigest()[:16]
+DESTINATION.mkdir(exist_ok=True)
+(DESTINATION / 'index.html').write_text(page, encoding='utf-8')
+(DESTINATION / 'sw.js').write_text(worker.replace('__BUILD_REVISION__', revision), encoding='utf-8')
+for asset in assets:
+    shutil.copyfile(ROOT / asset, DESTINATION / asset)
+(DESTINATION / '.nojekyll').touch()
+(DESTINATION / 'build-info.json').write_text(json.dumps({'version':'1.4','revision':revision,'questions':len(records)}, indent=2)+'\n')
+print(f'Сайт собран: {len(records)} вопросов, ревизия {revision}')

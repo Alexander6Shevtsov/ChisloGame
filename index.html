@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ЧИСЛО?">
+  <meta name="application-name" content="ЧИСЛО?">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ЧИСЛО?">
+  <meta property="og:title" content="ЧИСЛО? — угадай ближе всех">
+  <meta property="og:description" content="Игра для компании: __QUESTION_COUNT__ числовых вопросов, 2–12 игроков, один экран. Угадайте, кто ближе к истине!">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="description" content="ЧИСЛО? — игра на приблизительные числовые ответы для компании. Одно устройство, русские вопросы, подсчёт очков, без интернета.">
+  <title>ЧИСЛО? — угадай ближе всех</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <noscript>Для игры необходимо включить JavaScript.</noscript>
+  <main id="root" class="shell">
+    <header class="topbar"><div class="branding"><span class="brand-mark" aria-hidden="true">?</span><span>ЧИСЛО?</span></div></header>
+    <section class="panel fallback-panel" aria-live="polite">
+      <h1>УГАДАЙ ЧИСЛО.</h1>
+      <p>Подготавливаем игру: вопросы, карточки и игроков…</p>
+      <p class="subtle">Если страница не открывается, обновите её или проверьте подключение к сети.</p>
+    </section>
+  </main>
+  <script id="question-data" type="application/json">__QUESTION_BANK__</script>
+  <script src="./game.js"></script>
+</body>
+</html>

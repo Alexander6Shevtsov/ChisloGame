@@ -37,6 +37,8 @@ try:
             assert page.evaluate('state.session.questionIds.every(identifier => questionLookup.get(identifier).mode === "nostalgia")')
             expect(page.locator('.game-heading .eyebrow')).to_contain_text('Нам за 30')
             page.locator('#reveal-button').click()
+            expect(page.locator('.fact-heading')).to_have_text('💡 А вы знали?')
+            expect(page.locator('.answer-context p')).not_to_have_text('')
             page.locator('.winner-button').nth(0).click()
             page.locator('.winner-button').nth(1).click()
             page.reload()

@@ -95,6 +95,10 @@
     .answer-source { display:inline-block;margin-top:9px;font-size:12px;color:#c9d5a3;text-decoration:underline;text-underline-offset:3px; }
     .answer-source:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
     .answer-context { font-size:clamp(13px,1.7vw,16px);line-height:1.55;color:#d0e1d6;max-width:620px;margin:12px 0 0; }
+    .fact-heading { display:block;font-size:13px;color:var(--accent);font-weight:850;margin-bottom:4px; }
+    .answer-context p { margin:0;overflow-wrap:anywhere; }
+    .fact-source { margin-top:5px; }
+    .flip-back { overflow-y:auto;gap:12px; }
     .game-controls { display:flex;gap:10px;margin:17px 0 0; }
     .game-controls > button { flex:1; }
     .game-controls .primary-button { width:auto; }

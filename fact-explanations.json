@@ -1,0 +1,62 @@
+{
+  "q0001": {
+    "fact": "Около 97% всей воды Земли находится в океанах. Большая часть пресной воды скрыта в ледниках и ледяных щитах.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/solar-system/ocean-worlds/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0002": {
+    "fact": "Луна постепенно удаляется от Земли примерно на 4 см в год. Главную роль в этом играют океанские приливы.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/moon/tidal-locking/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0003": {
+    "fact": "Быстрое вращение Юпитера создаёт мощные воздушные течения, которые разделяют облака на светлые и тёмные полосы.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/jupiter/jupiter-facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0004": {
+    "fact": "Средняя плотность Сатурна меньше плотности воды. Если бы существовал бассейн планетарного масштаба, Сатурн мог бы плавать.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/saturn/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0005": {
+    "fact": "Хотя Марс гораздо меньше Земли, площадь его поверхности почти равна площади всей земной суши.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/mars/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0006": {
+    "fact": "В телескоп Венера показывает фазы, похожие на лунные. Наблюдения Галилея помогли подтвердить, что планеты обращаются вокруг Солнца.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/venus/venus-facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0007": {
+    "fact": "На некоторых участках Меркурия Солнце ненадолго восходит, снова заходит и затем восходит ещё раз из-за особенностей движения планеты.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/mercury/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0008": {
+    "fact": "В атмосфере Нептуна ветры способны разгонять облака замёрзшего метана быстрее 2000 км/ч.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/neptune/neptune-facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0013": {
+    "fact": "Один солнечный день на Меркурии длится около 176 земных суток: от одного восхода до следующего успевают пройти два меркурианских года.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/mercury/facts/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0017": {
+    "fact": "Венера вращается в противоположную Земле сторону, поэтому Солнце там восходит на западе и заходит на востоке.",
+    "source": "NASA Science",
+    "sourceUrl": "https://science.nasa.gov/venus/venus-facts/",
+    "verifiedAt": "2026-12-09"
+  }
+}

@@ -193,3 +193,43 @@ const invalidFormat = JSON.parse(JSON.stringify(teamBackup));
 invalidFormat.state.session.playFormat = 'individual';
 assert.throws(()=>evaluate(`validateBackup(${JSON.stringify(invalidFormat)})`),/формат партии/);
 console.log('OK: команды, лимиты, уникальность названий, очки, серия, отмена, переключение форматов, сохранения и миграция');
+
+function mockFireworkAudio() {
+  const nodes = [];
+  const parameters = () => ({value:0, events:[], setValueAtTime(value,time){this.events.push([value,time]);}, linearRampToValueAtTime(value,time){this.events.push([value,time]);}, exponentialRampToValueAtTime(value,time){assert.ok(value>0);this.events.push([value,time]);}});
+  const makeNode = kind => {
+    const node = {kind, connections:[], disconnected:false, gain:parameters(), frequency:parameters(), Q:parameters(), connect(destination){this.connections.push(destination);}, disconnect(){this.disconnected=true;}, start(time){this.started=time;}, stop(time){this.stopped=time;}};
+    nodes.push(node);
+    return node;
+  };
+  return {nodes, context:{createBufferSource:()=>makeNode('noise'),createBiquadFilter:()=>makeNode('filter'),createGain:()=>makeNode('gain')}};
+}
+const destination = {};
+for (const withConfetti of [false,true]) {
+  const audio = mockFireworkAudio();
+  environment.audio = audio.context;
+  environment.destination = destination;
+  environment.noiseBuffer = {};
+  evaluate(`scheduleFireworkAudio(audio, destination, noiseBuffer, 10, ${withConfetti})`);
+  const nodes = audio.nodes;
+  assert.equal(nodes.length, withConfetti ? 6 : 3);
+  assert.equal(nodes[0].kind,'noise');
+  assert.equal(nodes[1].type,'lowpass');
+  assert.equal(nodes[1].frequency.value,480);
+  assert.equal(nodes[1].frequency.events.length,0);
+  assert.equal(nodes[2].connections[0],destination);
+  if (withConfetti) {
+    assert.equal(nodes[3].type,'highpass');
+    assert.equal(nodes[4].type,'lowpass');
+    assert.equal(nodes[4].frequency.value,1700);
+    assert.equal(nodes[5].connections[0],destination);
+  }
+  for (const node of nodes.filter(entry=>entry.kind==='gain')) {
+    assert.ok(node.gain.events.every((event,index,events)=>index===0||event[1]>=events[index-1][1]));
+  }
+  assert.equal(nodes[0].started,10);
+  assert.equal(nodes[0].stopped,10.79);
+  nodes[0].onended();
+  assert.ok(nodes.every(node=>node.disconnected));
+}
+console.log('OK: низкочастотный взрыв, плавный шум конфетти без тональных импульсов и очистка аудиоузлов');

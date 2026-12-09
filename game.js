@@ -4,7 +4,8 @@
     const gameModes = [
       { value: "mixed", title: "Всё вперемешку", icon: "🎲", description: "Все темы и поколения" },
       { value: "nostalgia", title: "Нам за 30", icon: "😭", description: "СССР, 90-е, 2000-е и ностальгия" },
-      { value: "modern", title: "Нам 20", icon: "😁", description: "Блогеры, соцсети, игры и современная культура" }
+      { value: "modern", title: "Нам 20", icon: "😁", description: "Блогеры, соцсети, игры и современная культура" },
+      { value: "kids", title: "С детьми", icon: "🤓", description: "Удивительные факты для всей семьи · 8–14 лет" }
     ];
     const validMode = (mode) => gameModes.some((option) => option.value === mode);
     const modeTitle = (mode) => gameModes.find((option) => option.value === mode)?.title ?? gameModes[0].title;
@@ -139,7 +140,7 @@
             <div class="feature-card"><strong>03 · Начислите очки</strong><p>Отметьте одного или нескольких игроков. Каждый выбранный получит 1 балл.</p></div>
           </div>
           <footer class="site-footer">
-            <span>ЧИСЛО? · v1.5 · ${questionBank.length} оригинально сформулированных вопросов · Прогресс хранится в вашем браузере.</span>
+            <span>ЧИСЛО? · v1.6 · ${questionBank.length} оригинально сформулированных вопросов · Прогресс хранится в вашем браузере.</span>
             <div class="site-footer-actions"><button class="secondary-button" type="button" id="share-game-button">Поделиться</button><button class="secondary-button" type="button" id="install-game-button">На экран «Домой»</button></div>
           </footer>
         </section>`;

@@ -850,5 +850,269 @@
     "source": "Госдепартамент США, текст Версальского договора",
     "sourceUrl": "https://history.state.gov/historicaldocuments/frus1919Parisv13/ch9",
     "verifiedAt": "2026-12-09"
+  },
+  "q0143": {
+    "fact": "На борту «Спутника-1» работал радиомаяк. Он посылал короткие сигналы через равные промежутки, и на Земле их можно было услышать как серию гудков.",
+    "source": "NASA",
+    "sourceUrl": "https://www.nasa.gov/history/sputnik/sputorig.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0144": {
+    "fact": "Гагарин приземлился не внутри «Востока»: он катапультировался из капсулы и спустился на собственном парашюте.",
+    "source": "Европейское космическое агентство",
+    "sourceUrl": "https://www.esa.int/ga/articles/about-us/who-we-are/history/the-flight-of-vostok-1",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0145": {
+    "fact": "О новых правилах выезда объявили раньше времени. Когда Гюнтер Шабовски сказал журналистам, что правила вступают в силу немедленно, к пограничным пунктам начали стекаться люди.",
+    "source": "Официальный портал Берлина",
+    "sourceUrl": "https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0146": {
+    "fact": "В архивах ООН сохранились письма о том, что Россия продолжит членство СССР в ООН, включая место в Совете Безопасности.",
+    "source": "Архивы ООН",
+    "sourceUrl": "https://ask.un.org/faq/378083",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0147": {
+    "fact": "Россия охватывает одиннадцать часовых поясов. Каждая часть страны встречает полночь по своему местному времени.",
+    "source": "Государственный департамент США",
+    "sourceUrl": "https://www.cia.gov/the-world-factbook/static/9169d15d14c6b884362c8f8ef7205361/RS-travel-facts.pdf#page=1",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0148": {
+    "fact": "Берега Канады выходят сразу к трём океанам: Атлантическому, Тихому и Северному Ледовитому. Ни у одной другой страны нет такой протяжённой береговой линии.",
+    "source": "Статистическое управление Канады",
+    "sourceUrl": "https://www150.statcan.gc.ca/n1/pub/16-002-x/2021001/article/00001-eng.htm",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0149": {
+    "fact": "Эверест почти вчетверо выше горы Косцюшко, самой высокой вершины материковой Австралии.",
+    "source": "Geoscience Australia",
+    "sourceUrl": "https://www.ga.gov.au/scientific-topics/national-location-information/geography/largest-longest-highest",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0150": {
+    "fact": "Ледяной щит покрывает примерно четыре пятых Гренландии. В самом толстом месте слой льда превышает три километра.",
+    "source": "Национальный центр данных по снегу и льду США",
+    "sourceUrl": "https://nsidc.org/ice-sheets-today/about-project",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0151": {
+    "fact": "Примерно половину территории Ватикана занимают сады. В первом саду, который устроил здесь папа Николай III, рос даже виноград.",
+    "source": "Музеи Ватикана",
+    "sourceUrl": "https://www.museivaticani.va/content/museivaticani/en/patrimonio-naturale-archeologico/giardini/presentazione-giardini/giardini.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0152": {
+    "fact": "У Монако есть район, для которого сначала пришлось создать сушу. Для площадки Маретерра понадобилось около 750 тысяч тонн песка.",
+    "source": "Mareterra, официальный сайт проекта",
+    "sourceUrl": "https://mareterra.com/en/land-is-created/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0153": {
+    "fact": "На севере Каспия вода менее солёная, чем на юге. На это влияет Волга: она приносит пресную воду именно в северную часть моря.",
+    "source": "NASA Earth Observatory",
+    "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/caspian-sea-44253/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0154": {
+    "fact": "Верхнее озеро не только самое холодное из Великих озёр, но и самое глубокое. Его средняя глубина около 147 метров.",
+    "source": "Агентство по охране окружающей среды США",
+    "sourceUrl": "https://www.epa.gov/sites/default/files/2015-11/documents/lake-superior-climate-change-impacts-report-201401-139pp.pdf#page=15",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0155": {
+    "fact": "Суэцкий канал устроен без шлюзов: судам не нужно подниматься и опускаться в водяных «лифтах», как в Панамском канале.",
+    "source": "Администрация Суэцкого канала",
+    "sourceUrl": "https://www.suezcanal.gov.eg/English/About/WhySuezCanal/Pages/ImportanceAndAdvantages.aspx",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0156": {
+    "fact": "Панамские шлюзы работают как водяные лифты. Они поднимают судно к озеру Гатун, которое лежит на 26 метров выше уровня моря.",
+    "source": "Администрация Панамского канала",
+    "sourceUrl": "https://pancanal.com/en/history-of-the-panama-canal/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0157": {
+    "fact": "Под Ла-Маншем проложили два железнодорожных тоннеля и отдельный тоннель между ними. По среднему тоннелю могут подъехать ремонтные и спасательные службы.",
+    "source": "Getlink, оператор Евротоннеля",
+    "sourceUrl": "https://www.getlinkgroup.com/en/our-group/eurotunnel/channel-tunnel/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0158": {
+    "fact": "В Гибралтарском проливе вода движется в обе стороны одновременно. Сверху в Средиземное море течёт атлантическая вода, а ниже в океан уходит более солёная средиземноморская.",
+    "source": "Европейское космическое агентство",
+    "sourceUrl": "https://www.esa.int/Applications/Observing_the_Earth/Earth_from_Space_Convergence_of_continents_and_currents",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0159": {
+    "fact": "Японские гравюры с Фудзи, в том числе серия Хокусая «Тридцать шесть видов Фудзи», повлияли на западное искусство XIX века.",
+    "source": "Центр всемирного наследия ЮНЕСКО",
+    "sourceUrl": "https://whc.unesco.org/en/list/1418/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0160": {
+    "fact": "У Килиманджаро не одна вершина, а три вулканические: Кибо, Мавензи и Шира. Кибо возвышается над саванной со снежной шапкой.",
+    "source": "Центр всемирного наследия ЮНЕСКО",
+    "sourceUrl": "https://whc.unesco.org/en/list/403/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0161": {
+    "fact": "Анхель падает с тепуя, горы с плоской вершиной и крутыми стенами. Вода превращается в брызги ещё до подножия и увлажняет тропический лес.",
+    "source": "Центр всемирного наследия ЮНЕСКО и NHK",
+    "sourceUrl": "https://whc.unesco.org/en/documents/6425",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0162": {
+    "fact": "Брызги водопада Виктория поддерживают влажный лес в зоне, куда долетает водяная пыль. Столб брызг заметен за десятки километров.",
+    "source": "Центр всемирного наследия ЮНЕСКО",
+    "sourceUrl": "https://whc.unesco.org/en/list/509",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0163": {
+    "fact": "Водопад Виктория не всегда находился на нынешнем месте. Зигзаг ущелий ниже по течению отмечает его прежние позиции: река продолжает размывать базальт.",
+    "source": "Центр всемирного наследия ЮНЕСКО",
+    "sourceUrl": "https://whc.unesco.org/en/list/509",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0164": {
+    "fact": "Скалам во внутреннем ущелье Большого каньона почти два миллиарда лет. Более молодые породы лежат над ними слоями, как страницы геологической летописи.",
+    "source": "Служба национальных парков США",
+    "sourceUrl": "https://www.nps.gov/grca/learn/nature/grca-geology.htm",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0165": {
+    "fact": "В слоях Большого каньона находят окаменелости, но не кости динозавров. Породы каньона древнее самых ранних известных динозавров.",
+    "source": "Служба национальных парков США",
+    "sourceUrl": "https://www.nps.gov/grca/learn/nature/fossils.htm",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0166": {
+    "fact": "У побережья Германии находится часть Ваттового моря. Там отливы обнажают песчаные и илистые отмели, которые снова скрываются под водой при приливе.",
+    "source": "Центр всемирного наследия ЮНЕСКО",
+    "sourceUrl": "https://whc.unesco.org/en/list/1314",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0167": {
+    "fact": "В раннем сценарии пиццерия была оформлена как поле для мини-гольфа. С появлением Базза её превратили в Pizza Planet, которую герой мог принять за космопорт.",
+    "source": "Pixar Animation Studios",
+    "sourceUrl": "https://www.pixar.com/toy-story",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0168": {
+    "fact": "Почётный «Оскар» за «Белоснежку» сделали в виде большой статуэтки и семи маленьких. Награду Уолту Диснею вручила Ширли Темпл.",
+    "source": "D23, официальный клуб Disney",
+    "sourceUrl": "https://d23.com/featured-photo/walt-disney-and-the-snow-white-oscars/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0169": {
+    "fact": "Ещё до платного показа Луи Люмьер продемонстрировал свой аппарат узкому кругу парижских зрителей. Им показали, как рабочие выходят с фабрики.",
+    "source": "Институт Люмьер",
+    "sourceUrl": "https://www.institut-lumiere.org/le-cinematographe-lumiere",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0170": {
+    "fact": "Голоса в «Певце джаза» записали не на киноплёнку, а на грампластинку. Во время показа её воспроизводили одновременно с фильмом.",
+    "source": "Библиотека Конгресса США",
+    "sourceUrl": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0171": {
+    "fact": "Готовясь снимать «Титаник», Джеймс Кэмерон несколько раз спускался к обломкам настоящего корабля.",
+    "source": "Американская киноакадемия",
+    "sourceUrl": "https://www.oscars.org/collection-highlights/titanic?fid=62961",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0172": {
+    "fact": "«Мстители: Финал» целиком сняли на камеры IMAX. В залах этого формата зрители могли увидеть до 26% больше изображения, чем при обычном показе.",
+    "source": "IMAX",
+    "sourceUrl": "https://www.imax.com/en/au/news/avengers-endgame-was-filmed-with-imax-cameras",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0173": {
+    "fact": "Марлон Брандо отказался принимать «Оскар» за «Крёстного отца». Вместо него на церемонии выступила Сашин Литлфезер и рассказала о стереотипах о коренных народах в кино.",
+    "source": "Американская киноакадемия",
+    "sourceUrl": "https://www.oscars.org/news/academy-museum-welcomes-sacheen-littlefeather-evening-conversation-healing-and-celebration",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0174": {
+    "fact": "За роль Розы на одной церемонии «Оскара» номинировали сразу двух актрис: Кейт Уинслет и Глорию Стюарт.",
+    "source": "Американская киноакадемия",
+    "sourceUrl": "https://www.oscars.org/it/oscars/ceremonies/1999/memorable-moments",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0175": {
+    "fact": "Питера Джексона номинировали за режиссуру ещё за «Братство кольца», но режиссёрский «Оскар» он получил за финал трилогии.",
+    "source": "Американская киноакадемия",
+    "sourceUrl": "https://awardsdatabase.oscars.org/search/getresults?query=%7B%22FilmTitle%22%3A%22The+Lord+of+the+Rings%22%2C%22Sort%22%3A%222-Film+Title-Alpha%22%2C%22AwardShowNumberFrom%22%3A0%2C%22AwardShowNumberTo%22%3A0%2C%22Search%22%3A30%7D",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0176": {
+    "fact": "Пол Большого зала Хогвартса выложили настоящим йоркским камнем, чтобы декорация выдержала годы съёмок.",
+    "source": "Warner Bros. Studio Tour London",
+    "sourceUrl": "https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/the-great-hall/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0177": {
+    "fact": "Однажды Ринго Старр подменил барабанщика Пита Беста. Пол Маккартни запомнил, как уверенно Ринго сыграл сложную партию в песне Рэя Чарльза.",
+    "source": "The Beatles, официальный сайт",
+    "sourceUrl": "https://www.thebeatles.com/congratulations-ringo-his-induction-rock-and-roll-hall-fame",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0178": {
+    "fact": "В клавесине струну щиплют, а в фортепиано по ней ударяет молоточек. Кристофори придумал этот механизм, чтобы музыкант мог лучше управлять громкостью.",
+    "source": "Yamaha",
+    "sourceUrl": "https://europe.yamaha.com/en/musical-instruments/pianos/explore/musical-instrument-guide/piano/structure/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0179": {
+    "fact": "На некоторых фортепиано времён Моцарта цвета клавиш были обратными: там, где сейчас белый ряд, был чёрный.",
+    "source": "Yamaha",
+    "sourceUrl": "https://uk.yamaha.com/en/musical-instruments/pianos/explore/musical-instrument-guide/piano/trivia/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0180": {
+    "fact": "У одной чёрной клавиши могут быть разные имена. Например, фа-диез и соль-бемоль на фортепиано сыграют одной и той же клавишей.",
+    "source": "Открытый университет Великобритании",
+    "sourceUrl": "https://www.open.edu/openlearn/history-the-arts/introduction-music-theory-2-pitch-and-notation/content-section-3",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0181": {
+    "fact": "Антонио де Торрес в XIX веке добился, чтобы звук гитары заполнял большой зал. Его конструкция стала образцом для мастеров классической гитары.",
+    "source": "Метрополитен-музей",
+    "sourceUrl": "https://www.metmuseum.org/essays/the-spanish-guitar",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0182": {
+    "fact": "В таком строе соседние ноты разделены не одинаковым числом герц, а одинаковым процентом. Поэтому в верхней части клавиатуры разница в герцах больше.",
+    "source": "Университет Нового Южного Уэльса",
+    "sourceUrl": "https://phys.unsw.edu.au/jw/tartini-temperament.html",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0183": {
+    "fact": "Американские станции точного времени передают эту ноту по радио. Она служит не только музыкальным ориентиром, но и часовой меткой для приборов.",
+    "source": "Национальный институт стандартов и технологий США",
+    "sourceUrl": "https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwv/wwv-and-wwvh-digital-time-code",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0184": {
+    "fact": "Раннюю звуковую запись президента Кулиджа снимали с нестандартной скоростью. Архивистам пришлось скорректировать изображение и заново записать фонограмму, чтобы фильм можно было показать.",
+    "source": "Библиотека Конгресса США",
+    "sourceUrl": "https://blogs.loc.gov/now-see-hear/2016/11/silent-cal-not-so-silent/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0185": {
+    "fact": "В первом «Евровидении» семь стран представили по две песни вместо одной.",
+    "source": "Европейский вещательный союз",
+    "sourceUrl": "https://www.eurovision.com/stories/70-fabulous-facts-70-eurovision-years/",
+    "verifiedAt": "2026-12-09"
+  },
+  "q0186": {
+    "fact": "Несмотря на название, «Вудсток» прошёл не в Вудстоке. После проблем с разрешениями фестиваль перенесли на ферму Макса Ясгура в Бетеле.",
+    "source": "Bethel Woods Center for the Arts",
+    "sourceUrl": "https://www.bethelwoodscenter.org/visit/visit-faqs",
+    "verifiedAt": "2026-12-09"
   }
 }

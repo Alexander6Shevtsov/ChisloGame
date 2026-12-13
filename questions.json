@@ -3482,5 +3482,70 @@
     "verifiedAt": "2026-12-12",
     "factKey": "apollo-15-lunar-rover-total-distance-km",
     "mode": "kids"
+  },
+  {
+    "id": "q0378",
+    "category": "Спорт и игры",
+    "question": "Сколько роботов можно было спасти в Astro Bot на PS5 на момент выхода игры в сентябре 2024 года?",
+    "answer": 300,
+    "unit": "роботов",
+    "fact": "Спасённые роботы помогают Астро сообща: их коллективные действия открывают новые места на центральной планете.",
+    "source": "Team Asobi / PlayStation Blog",
+    "sourceUrl": "https://blog.playstation.com/2024/08/30/meet-astro-bots-new-monkey-friend-and-go-behind-the-scenes-with-team-asobi/",
+    "verifiedAt": "2026-12-13",
+    "factKey": "astro-bot-ps5-rescuable-bots-launch-2024",
+    "mode": "modern"
+  },
+  {
+    "id": "q0379",
+    "category": "Технологии",
+    "question": "Больше скольких миллионов комментариев в день в среднем оставляли пользователи YouTube под видео в 2024 году?",
+    "answer": 100,
+    "unit": "млн комментариев",
+    "fact": "Ранний логотип YouTube придумали, вдохновившись эмблемой пригородных поездов CalTrain и оформлением телегида TV Guide.",
+    "source": "YouTube",
+    "sourceUrl": "https://blog.youtube/news-and-events/happy-birthday-youtube-20/",
+    "verifiedAt": "2026-12-13",
+    "factKey": "youtube-video-comments-daily-average-threshold-2024",
+    "mode": "modern"
+  },
+  {
+    "id": "q0380",
+    "category": "Спорт и игры",
+    "question": "Сколько лет, по словам Nintendo, прошло между завершением Star Fox 2 для Super Nintendo и её официальным выпуском в 2017 году?",
+    "answer": 22,
+    "unit": "года",
+    "fact": "Игру отменили уже после того, как разработчики её закончили. Сигэру Миямото объяснил это ценой и неудачным моментом для выпуска, а не плохими отзывами тестировщиков.",
+    "source": "Nintendo",
+    "sourceUrl": "https://www.nintendo.com/en-gb/News/2017/September/Nintendo-Classic-Mini-SNES-developer-interview-Volume-1-Star-Fox-Star-Fox-2-1273086.html",
+    "verifiedAt": "2026-12-13",
+    "factKey": "star-fox-two-years-from-completion-to-official-release",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0381",
+    "category": "Животные",
+    "question": "Сколько всего присосок на руках самки гигантского тихоокеанского осьминога, по данным аквариума Монтерей-Бей?",
+    "answer": 2240,
+    "unit": "присосок",
+    "fact": "Даже такой гигант вылупляется из яйца размером с рисовое зёрнышко. А в аквариуме осьминоги могут научиться открывать банки.",
+    "source": "Аквариум Монтерей-Бей",
+    "sourceUrl": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/giant-pacific-octopus",
+    "verifiedAt": "2026-12-13",
+    "factKey": "giant-pacific-octopus-female-sucker-count-monterey",
+    "mode": "kids"
+  },
+  {
+    "id": "q0382",
+    "category": "Космос",
+    "question": "Какая примерно температура у поверхности Титана, спутника Сатурна, по данным NASA? Ответь в градусах Цельсия.",
+    "answer": -179,
+    "unit": "°C",
+    "fact": "На Титане вода замерзает и становится твёрдой, как камень. А реки и озёра там наполняют жидкие метан и этан.",
+    "source": "NASA",
+    "sourceUrl": "https://science.nasa.gov/saturn/moons/titan/facts/",
+    "verifiedAt": "2026-12-13",
+    "factKey": "titan-surface-temperature-celsius-nasa",
+    "mode": "kids"
   }
 ]

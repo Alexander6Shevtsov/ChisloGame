@@ -3547,5 +3547,57 @@
     "verifiedAt": "2026-12-13",
     "factKey": "titan-surface-temperature-celsius-nasa",
     "mode": "kids"
+  },
+  {
+    "id": "q0383",
+    "category": "Технологии",
+    "question": "В скольких странах английский был самым популярным языком для изучения по отчёту Duolingo за 2024 год?",
+    "answer": 135,
+    "unit": "стран",
+    "fact": "В том же отчёте Финляндия заняла первое место по доле пользователей, изучавших на Duolingo не меньше трёх языков.",
+    "source": "Duolingo",
+    "sourceUrl": "https://blog.duolingo.com/2024-duolingo-language-report/",
+    "verifiedAt": "2026-12-14",
+    "factKey": "duolingo-english-top-language-country-count-2024",
+    "mode": "modern"
+  },
+  {
+    "id": "q0384",
+    "category": "Спорт и игры",
+    "question": "В каком году Pokémon Red и Pokémon Blue вышли в Северной Америке на Game Boy?",
+    "answer": 1998,
+    "unit": "год",
+    "fact": "Чтобы обмениваться покемонами в оригинальных играх, игроки соединяли две приставки кабелем. В переиздании для Nintendo 3DS обмен стал беспроводным.",
+    "source": "The Pokémon Company International",
+    "sourceUrl": "https://press.pokemon.com/en/Pokemon-Super-Mystery-Dungeon-Launching-Early-2016",
+    "verifiedAt": "2026-12-14",
+    "factKey": "pokemon-red-blue-north-american-game-boy-launch-year",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0385",
+    "category": "Животные",
+    "question": "Сколько максимум икринок, по данным аквариума Монтерей-Бей, самец тряпичника, или лиственного морского дракона, может вынашивать за раз?",
+    "answer": 300,
+    "unit": "икринок",
+    "fact": "Икра крепится к нижней стороне хвоста отца. Сам тряпичник похож на пучок водорослей, особенно когда покачивается в воде.",
+    "source": "Аквариум Монтерей-Бей",
+    "sourceUrl": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/leafy-sea-dragon",
+    "verifiedAt": "2026-12-14",
+    "factKey": "leafy-sea-dragon-maximum-eggs-per-brood",
+    "mode": "kids"
+  },
+  {
+    "id": "q0386",
+    "category": "Космос",
+    "question": "На скольких языках записаны приветствия на золотой пластинке, которую отправили в космос с каждым из двух «Вояджеров»?",
+    "answer": 55,
+    "unit": "языков",
+    "fact": "На пластинке есть не только человеческие голоса, но и пение китов. На крышке выгравированы подсказки, как её проиграть.",
+    "source": "NASA",
+    "sourceUrl": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "verifiedAt": "2026-12-14",
+    "factKey": "voyager-golden-record-greeting-language-count",
+    "mode": "kids"
   }
 ]

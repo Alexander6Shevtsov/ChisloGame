@@ -3599,5 +3599,44 @@
     "verifiedAt": "2026-12-14",
     "factKey": "voyager-golden-record-greeting-language-count",
     "mode": "kids"
+  },
+  {
+    "id": "q0387",
+    "category": "Технологии",
+    "question": "Сколько килограммов весила оригинальная PlayStation 5 с дисководом на старте продаж в 2020 году? Ответь приблизительно.",
+    "answer": 4.5,
+    "unit": "кг",
+    "fact": "Штатная подставка позволяла поставить приставку вертикально или уложить горизонтально. Она входила в комплект обеих моделей.",
+    "source": "Sony Interactive Entertainment",
+    "sourceUrl": "https://blog.playstation.com/2020/11/09/ps5-the-ultimate-faq/",
+    "verifiedAt": "2026-12-15",
+    "factKey": "playstation-five-original-disc-model-weight-kg",
+    "mode": "modern"
+  },
+  {
+    "id": "q0388",
+    "category": "Спорт и игры",
+    "question": "За первые два месяца работы Nintendo Wi-Fi Connection в 2005 году игроки подключились к сервису больше скольких миллионов раз?",
+    "answer": 10,
+    "unit": "млн подключений",
+    "fact": "На оригинальной Nintendo DS можно было запускать картриджи от Game Boy Advance. Переход на новую приставку не означал, что старые игры надо отложить.",
+    "source": "Nintendo of America",
+    "sourceUrl": "https://press.nintendo.com/CompanyHistory",
+    "verifiedAt": "2026-12-15",
+    "factKey": "nintendo-wifi-connection-first-two-months-count-threshold-2005",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0389",
+    "category": "Спорт и игры",
+    "question": "Сколькими миллионами способов примерно можно соединить шесть одинаковых кирпичиков LEGO с выступами в два ряда по четыре, по подсчёту LEGO?",
+    "answer": 915,
+    "unit": "млн способов",
+    "fact": "Первые кирпичики были полыми и держались хуже. Когда внутри появились трубочки, детали стали цепляться друг за друга крепче.",
+    "source": "LEGO Group",
+    "sourceUrl": "https://www.lego.com/en-us/history/articles/d-the-stud-and-tube-principle",
+    "verifiedAt": "2026-12-15",
+    "factKey": "lego-six-two-by-four-bricks-combinations-rounded-million",
+    "mode": "kids"
   }
 ]

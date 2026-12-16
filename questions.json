@@ -3638,5 +3638,31 @@
     "verifiedAt": "2026-12-15",
     "factKey": "lego-six-two-by-four-bricks-combinations-rounded-million",
     "mode": "kids"
+  },
+  {
+    "id": "q0390",
+    "category": "Технологии",
+    "question": "Во сколько раз больше встроенной памяти у Nintendo Switch 2, чем у оригинальной Nintendo Switch на старте продаж?",
+    "answer": 8,
+    "unit": "раз",
+    "fact": "Контроллеры Joy-Con 2 крепятся к корпусу магнитами. Любой из них можно положить на стол боком и использовать как компьютерную мышь в совместимых играх.",
+    "source": "Nintendo",
+    "sourceUrl": "https://www.nintendo.com/us/whatsnew/nintendo-switch-2-launches-june-5-bringing-new-forms-of-game-communication-to-life/",
+    "verifiedAt": "2026-12-16",
+    "factKey": "nintendo-switch-2-internal-storage-ratio-original-switch",
+    "mode": "modern"
+  },
+  {
+    "id": "q0391",
+    "category": "Планета Земля",
+    "question": "На сколько сантиметров за сутки может вырасти гигантская водоросль макроцистис в идеальных условиях? Ответьте приблизительно.",
+    "answer": 61,
+    "unit": "см",
+    "fact": "У основания похожих на листья пластинок есть пузырьки с газом. Они помогают водоросли тянуться к солнечному свету у поверхности.",
+    "source": "Monterey Bay Aquarium",
+    "sourceUrl": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/giant-kelp",
+    "verifiedAt": "2026-12-16",
+    "factKey": "giant-kelp-ideal-conditions-daily-growth-approximate",
+    "mode": "kids"
   }
 ]

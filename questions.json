@@ -3664,5 +3664,44 @@
     "verifiedAt": "2026-12-16",
     "factKey": "giant-kelp-ideal-conditions-daily-growth-approximate",
     "mode": "kids"
+  },
+  {
+    "id": "q0392",
+    "category": "Кино и музыка",
+    "question": "Сколько миллиардов часов просмотра насчитал Twitch в своём отчёте от 8 декабря 2026 года?",
+    "answer": 17,
+    "unit": "млрд часов",
+    "fact": "Twitch выпустил разные итоги для зрителей и стримеров: зрителям показали любимые каналы, а стримерам — как выросло их сообщество.",
+    "source": "Twitch",
+    "sourceUrl": "https://blog.twitch.tv/en/2026/12/08/your-2026-twitch-recap-is-here/",
+    "verifiedAt": "2026-12-17",
+    "factKey": "twitch-2026-recap-total-hours-watched-december-8",
+    "mode": "modern"
+  },
+  {
+    "id": "q0393",
+    "category": "Технологии",
+    "question": "Какой примерно толщины в миллиметрах был первый MacBook Air 2008 года в самом тонком месте?",
+    "answer": 4,
+    "unit": "мм",
+    "fact": "Встроенного дисковода не было, но программу с диска всё равно можно было установить: ноутбук подключался по Wi-Fi к дисководу другого компьютера.",
+    "source": "Apple",
+    "sourceUrl": "https://www.apple.com/newsroom/2008/01/15Apple-Introduces-MacBook-Air-The-Worlds-Thinnest-Notebook/",
+    "verifiedAt": "2026-12-17",
+    "factKey": "original-macbook-air-minimum-thickness-mm-2008",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0394",
+    "category": "Животные",
+    "question": "Сколько примерно камер внутри раковины взрослого наутилуса, по данным аквариума Монтерей-Бей?",
+    "answer": 30,
+    "unit": "камер",
+    "fact": "У наутилуса нет присосок на щупальцах, как у осьминога. Удерживать еду ему помогает липкое покрытие щупалец.",
+    "source": "Monterey Bay Aquarium",
+    "sourceUrl": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/chambered-nautilus",
+    "verifiedAt": "2026-12-17",
+    "factKey": "chambered-nautilus-adult-shell-chamber-count",
+    "mode": "kids"
   }
 ]

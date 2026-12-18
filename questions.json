@@ -3703,5 +3703,44 @@
     "verifiedAt": "2026-12-17",
     "factKey": "chambered-nautilus-adult-shell-chamber-count",
     "mode": "kids"
+  },
+  {
+    "id": "q0395",
+    "category": "Кино и музыка",
+    "question": "Сколько примерно миллионов просмотров набрал мультфильм «Кейпоп-охотницы на демонов» на Netflix за первые 91 день после выхода в 2025 году?",
+    "answer": 325,
+    "unit": "млн просмотров",
+    "fact": "Песню Golden из мультфильма исполнил оркестр Шотландской гвардии у Букингемского дворца.",
+    "source": "Netflix Tudum",
+    "sourceUrl": "https://www.netflix.com/tudum/top10/most-popular/movies/english",
+    "verifiedAt": "2026-12-18",
+    "factKey": "kpop-demon-hunters-netflix-first-91-days-views-millions",
+    "mode": "modern"
+  },
+  {
+    "id": "q0396",
+    "category": "Технологии",
+    "question": "Сколько часов музыки, по данным Apple, мог играть первый iPod shuffle 2005 года от встроенного аккумулятора без дополнительного блока батареек?",
+    "answer": 12,
+    "unit": "ч",
+    "fact": "Плеер вставлялся прямо в USB-порт и мог служить флешкой: на него можно было копировать не только музыку, но и обычные файлы.",
+    "source": "Apple",
+    "sourceUrl": "https://www.apple.com/newsroom/2005/01/11Apple-Introduces-iPod-shuffle/",
+    "verifiedAt": "2026-12-18",
+    "factKey": "first-ipod-shuffle-2005-internal-battery-playback-hours",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0397",
+    "category": "Животные",
+    "question": "Сколько примерно видов раков-богомолов существует в мире, по данным аквариума Монтерей-Бей?",
+    "answer": 450,
+    "unit": "видов",
+    "fact": "Один рак-богомол попал в аквариум незамеченным: он спрятался в коралловом камне. Сотрудники назвали его Спарки.",
+    "source": "Monterey Bay Aquarium",
+    "sourceUrl": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/peacock-mantis-shrimp",
+    "verifiedAt": "2026-12-18",
+    "factKey": "mantis-shrimp-worldwide-species-count-monterey",
+    "mode": "kids"
   }
 ]

@@ -3742,5 +3742,44 @@
     "verifiedAt": "2026-12-18",
     "factKey": "mantis-shrimp-worldwide-species-count-monterey",
     "mode": "kids"
+  },
+  {
+    "id": "q0398",
+    "category": "Технологии",
+    "question": "Сколько дюймов составляет диагональ экрана оригинальной PlayStation Portal, вышедшей в 2023 году?",
+    "answer": 8,
+    "unit": "дюймов",
+    "fact": "Через Remote Play можно играть на домашней PS5, не занимая телевизор: изображение с консоли передаётся на Portal по сети.",
+    "source": "PlayStation",
+    "sourceUrl": "https://www.playstation.com/en-us/accessories/playstation-portal-remote-player/",
+    "verifiedAt": "2026-12-19",
+    "factKey": "playstation-portal-original-screen-diagonal-inches",
+    "mode": "modern"
+  },
+  {
+    "id": "q0399",
+    "category": "Технологии",
+    "question": "Сколько снимков помещалось во встроенной памяти Game Boy Camera?",
+    "answer": 30,
+    "unit": "снимков",
+    "fact": "Камера вставлялась в слот для игровых картриджей. Её объектив можно было повернуть к себе и снять автопортрет.",
+    "source": "Nintendo",
+    "sourceUrl": "https://www.nintendo.com/nl-nl/Support/Oudere-systemen/Game-Boy-Camera-619598.html",
+    "verifiedAt": "2026-12-19",
+    "factKey": "game-boy-camera-photo-memory-capacity",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0400",
+    "category": "Животные",
+    "question": "Сколько лучей может вырасти у морской звезды-подсолнуха, по данным аквариума Монтерей-Бей?",
+    "answer": 24,
+    "unit": "луча",
+    "fact": "Эта звезда передвигается с помощью тысяч крошечных ножек-трубочек на нижней стороне лучей.",
+    "source": "Monterey Bay Aquarium",
+    "sourceUrl": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sunflower-star",
+    "verifiedAt": "2026-12-19",
+    "factKey": "sunflower-sea-star-maximum-arm-count",
+    "mode": "kids"
   }
 ]

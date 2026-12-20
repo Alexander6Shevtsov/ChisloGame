@@ -3781,5 +3781,44 @@
     "verifiedAt": "2026-12-19",
     "factKey": "sunflower-sea-star-maximum-arm-count",
     "mode": "kids"
+  },
+  {
+    "id": "q0401",
+    "category": "Спорт и игры",
+    "question": "Сколько минут длится стандартный матч Turf War в Splatoon 3?",
+    "answer": 3,
+    "unit": "мин",
+    "fact": "Побеждает команда, которая закрасила больше территории. Разбрызгивать краску можно даже зонтом.",
+    "source": "Nintendo",
+    "sourceUrl": "https://play.nintendo.com/news-tips/tips-tricks/splatoon-3-tips-and-tricks/",
+    "verifiedAt": "2026-12-20",
+    "factKey": "splatoon-3-turf-war-standard-match-minutes",
+    "mode": "modern"
+  },
+  {
+    "id": "q0402",
+    "category": "Технологии",
+    "question": "На дискеты какого формата (в дюймах) записывала снимки Sony Digital Mavica, описанная в годовом отчёте Sony за 1998 год?",
+    "answer": 3.5,
+    "unit": "дюйма",
+    "fact": "На одну дискету помещалось до сорока кадров. Чтобы перенести их на компьютер, достаточно было вставить дискету в дисковод.",
+    "source": "Sony, годовой отчёт за 1998 год",
+    "sourceUrl": "https://www.sony.com/en/SonyInfo/IR/library/ar/ar_sony_1998.pdf#page=36",
+    "verifiedAt": "2026-12-20",
+    "factKey": "sony-digital-mavica-1998-report-floppy-format-inches",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0403",
+    "category": "Животные",
+    "question": "На сколько метров примерно обычно ныряет северный морской слон, по данным аквариума Монтерей-Бей?",
+    "answer": 500,
+    "unit": "м",
+    "fact": "У самцов нос может раздуваться и становится похож на короткий слоновий хобот. Отсюда и название животного.",
+    "source": "Monterey Bay Aquarium",
+    "sourceUrl": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/northern-elephant-seal",
+    "verifiedAt": "2026-12-20",
+    "factKey": "northern-elephant-seal-typical-dive-depth-monterey",
+    "mode": "kids"
   }
 ]

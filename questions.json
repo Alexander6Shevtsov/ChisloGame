@@ -3820,5 +3820,44 @@
     "verifiedAt": "2026-12-20",
     "factKey": "northern-elephant-seal-typical-dive-depth-monterey",
     "mode": "kids"
+  },
+  {
+    "id": "q0404",
+    "category": "Кино и музыка",
+    "question": "В который раз Bad Bunny стал самым прослушиваемым артистом в мире по итогам Spotify Wrapped 2026?",
+    "answer": 5,
+    "unit": "раз",
+    "fact": "Его альбом DeBÍ TiRAR MáS FOToS второй год подряд стал самым прослушиваемым альбомом в мире на Spotify.",
+    "source": "Spotify Newsroom",
+    "sourceUrl": "https://newsroom.spotify.com/2026-12-02/2026-wrapped-bad-bunny-global-top-artist/",
+    "verifiedAt": "2026-12-21",
+    "factKey": "spotify-wrapped-2026-bad-bunny-global-top-artist-wins",
+    "mode": "modern"
+  },
+  {
+    "id": "q0405",
+    "category": "Технологии",
+    "question": "Сколько батареек AAA требовалось для Rumble Pak — модуля вибрации контроллера Nintendo 64?",
+    "answer": 2,
+    "unit": "батарейки",
+    "fact": "Модуль вставлялся сзади в контроллер. Совместимые игры подавали сигнал на моторчик внутри, и чем заметнее было событие на экране, тем сильнее могла ощущаться вибрация.",
+    "source": "Nintendo UK",
+    "sourceUrl": "https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-64/Accessories/Accessories-627128.html",
+    "verifiedAt": "2026-12-21",
+    "factKey": "nintendo-64-rumble-pak-aaa-battery-count",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0406",
+    "category": "Животные",
+    "question": "Каков примерный размах крыльев калифорнийского кондора в метрах?",
+    "answer": 2.9,
+    "unit": "м",
+    "fact": "Птенец кондора вылупляется со светлым, почти белым пухом. Вскоре этот пух сменяется серым.",
+    "source": "U.S. Fish & Wildlife Service",
+    "sourceUrl": "https://www.fws.gov/species/california-condor-gymnogyps-californianus",
+    "verifiedAt": "2026-12-21",
+    "factKey": "california-condor-approximate-wingspan-metres",
+    "mode": "kids"
   }
 ]

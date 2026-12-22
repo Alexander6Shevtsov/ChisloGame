@@ -3859,5 +3859,44 @@
     "verifiedAt": "2026-12-21",
     "factKey": "california-condor-approximate-wingspan-metres",
     "mode": "kids"
+  },
+  {
+    "id": "q0407",
+    "category": "Кино и музыка",
+    "question": "В какой по счёту серии первого сезона «Уэнсдей» героиня исполняет знаменитый танец на школьном балу?",
+    "answer": 4,
+    "unit": "серия",
+    "fact": "Дженна Ортега придумала хореографию сама, вдохновившись в том числе движениями Лизы Лоринг, сыгравшей Уэнсдей в сериале 1964 года.",
+    "source": "Netflix Tudum",
+    "sourceUrl": "https://www.netflix.com/tudum/articles/wednesday-dance-scene-jenna-ortega",
+    "verifiedAt": "2026-12-22",
+    "factKey": "wednesday-season-one-school-dance-episode-number",
+    "mode": "modern"
+  },
+  {
+    "id": "q0408",
+    "category": "Спорт и игры",
+    "question": "За сколько секунд Минь Тай собрал кубик Рубика в своей лучшей попытке на чемпионате мира 1982 года в Будапеште?",
+    "answer": 22.95,
+    "unit": "с",
+    "fact": "В чемпионате участвовали всего 19 человек. В официальной карточке соревнования делегатом указан сам изобретатель головоломки Эрнё Рубик.",
+    "source": "World Cube Association",
+    "sourceUrl": "https://www.worldcubeassociation.org/competitions/WC1982/results/all?event=333",
+    "verifiedAt": "2026-12-22",
+    "factKey": "rubiks-cube-world-championship-1982-minh-thai-winning-time",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0409",
+    "category": "Космос",
+    "question": "Каков примерный диаметр колеса марсохода Curiosity в сантиметрах?",
+    "answer": 50,
+    "unit": "см",
+    "fact": "У каждого колеса есть собственный мотор. Благодаря особой подвеске марсоход может переезжать через крупные камни, не опрокидываясь.",
+    "source": "NASA/JPL-Caltech",
+    "sourceUrl": "https://science.nasa.gov/photojournal/new-wheels/",
+    "verifiedAt": "2026-12-22",
+    "factKey": "curiosity-mars-rover-wheel-diameter-centimetres",
+    "mode": "kids"
   }
 ]

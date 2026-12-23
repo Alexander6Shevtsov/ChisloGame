@@ -3898,5 +3898,83 @@
     "verifiedAt": "2026-12-22",
     "factKey": "curiosity-mars-rover-wheel-diameter-centimetres",
     "mode": "kids"
+  },
+  {
+    "id": "q0410",
+    "category": "Кино и музыка",
+    "question": "Сколько миллионов часов в месяц слушали музыку участники совместных сессий Jam, по сообщению Spotify от 25 августа 2025 года?",
+    "answer": 100,
+    "unit": "млн часов",
+    "fact": "В совместной сессии друзья могут добавлять песни в общую очередь и видеть, кто выбрал каждый трек. Самым популярным устройством для Jam в том отчёте оказался автомобиль.",
+    "source": "Spotify Newsroom",
+    "sourceUrl": "https://newsroom.spotify.com/2025-08-25/jam-reaches-100-million-monthly-listening-hours/",
+    "verifiedAt": "2026-12-23",
+    "factKey": "spotify-jam-monthly-listening-hours-august-2025-millions",
+    "mode": "modern"
+  },
+  {
+    "id": "q0411",
+    "category": "Спорт и игры",
+    "question": "Сколько разновидностей маленьких помощников-пикминов было в Pikmin 4 на Nintendo Switch при выходе игры в 2023 году?",
+    "answer": 9,
+    "unit": "видов",
+    "fact": "У ледяных пикминов есть необычная способность: они замораживают воду, открывая другим персонажам путь через водоём.",
+    "source": "Nintendo",
+    "sourceUrl": "https://www.nintendo.com/us/whatsnew/dont-know-anything-about-pikmin-start-here/",
+    "verifiedAt": "2026-12-23",
+    "factKey": "pikmin-four-launch-pikmin-type-count",
+    "mode": "modern"
+  },
+  {
+    "id": "q0412",
+    "category": "Кино и музыка",
+    "question": "За сколько съёмочных дней Эльдар Рязанов снял комедию «Гараж», по воспоминаниям самого режиссёра?",
+    "answer": 24,
+    "unit": "дней",
+    "fact": "Многие актёры одновременно находились перед камерой даже тогда, когда не произносили реплик. Съёмочная группа уже работала вместе над «Иронией судьбы» и «Служебным романом».",
+    "source": "Мосфильм, воспоминания Эльдара Рязанова",
+    "sourceUrl": "https://mosfilm.ru/about/news/zakonchena-tsifrovaya-restavratsiya-kartiny-garazh/",
+    "verifiedAt": "2026-12-23",
+    "factKey": "garage-ryazanov-film-shooting-days",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0413",
+    "category": "Спорт и игры",
+    "question": "Сколько наборов LEGO Star Wars выпустили в первый год существования серии (1999), не считая отдельного конструктора для разработки дроидов MINDSTORMS?",
+    "answer": 13,
+    "unit": "наборов",
+    "fact": "Для фигурки Чубакки конструкторы придумали особую голову: деталь с изображением шерсти закрывает также грудь и спину фигурки.",
+    "source": "LEGO Group",
+    "sourceUrl": "https://www.lego.com/en-us/aboutus/news/2019/april/the-greatest-battles-built-since-1999-celebrating-20-years-of-lego-star-wars-fandom",
+    "verifiedAt": "2026-12-23",
+    "factKey": "lego-star-wars-launch-1999-set-count-excluding-mindstorms",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0414",
+    "category": "Спорт и игры",
+    "question": "Сколько уникальных карточек Pokémon насчитывала коллекция братьев Оуэна и Коннера Грей при проверке Книгой рекордов Гиннесса в 2024 году?",
+    "answer": 48339,
+    "unit": "карточек",
+    "fact": "Оуэн начал коллекционировать карточки ещё в школе в 1999 году: пока друзья обменивались ими на переменах, он старательно складывал свои в защитные кармашки.",
+    "source": "Guinness World Records",
+    "sourceUrl": "https://www.guinnessworldrecords.com/news/2026/6/brothers-with-record-pokemon-card-collection-share-how-obsession-began-in-the-schoolyard",
+    "verifiedAt": "2026-12-23",
+    "factKey": "gray-brothers-pokemon-unique-card-collection-2024",
+    "mode": "kids"
+  },
+  {
+    "id": "q0415",
+    "category": "Животные",
+    "question": "До скольких месяцев, по данным аквариума Монтерей-Бей, развивается детёныш калифорнийской рогатой акулы в яйце?",
+    "answer": 9,
+    "unit": "месяцев",
+    "fact": "Оболочка яиц этой акулы похожа на спираль. Самка закрепляет их в расщелинах между камнями, чтобы они оставались на месте.",
+    "source": "Monterey Bay Aquarium",
+    "sourceUrl": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/horn-shark",
+    "verifiedAt": "2026-12-23",
+    "factKey": "horn-shark-egg-incubation-upper-bound-months",
+    "mode": "kids"
   }
 ]

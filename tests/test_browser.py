@@ -13,6 +13,8 @@ handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT
 server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 address = f'http://127.0.0.1:{server.server_port}/'
+editorial = json.loads((ROOT / 'question-editorial.json').read_text(encoding='utf-8'))
+build_info = json.loads((ROOT / 'dist' / 'build-info.json').read_text(encoding='utf-8'))
 
 try:
     with sync_playwright() as playwright:
@@ -24,6 +26,15 @@ try:
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(address)
             expect(page.locator('#add-player')).to_be_visible()
+            assert page.evaluate('questionBank.length') == build_info['bankQuestions']
+            assert page.evaluate('activeQuestionBank.length') == build_info['questions']
+            assert set(page.evaluate('questionBank.filter(question=>question.excluded).map(question=>question.id)')) == set(editorial['excludedIds'])
+            for mode in ('mixed', 'nostalgia', 'modern', 'kids'):
+                assert page.evaluate('mode => modeTotal(mode)', mode) == build_info['modes'][mode]
+                assert not (set(page.evaluate('mode => availableQuestions(mode).map(question=>question.id)', mode)) & set(editorial['excludedIds']))
+            for identifier, question in editorial['questionOverrides'].items():
+                assert page.evaluate('identifier => questionLookup.get(identifier).question', identifier) == question
+            expect(page.locator('#mode-total')).to_have_text(str(build_info['questions']))
             page.get_by_label('Имя игрока 1', exact=True).fill('Алекс')
             page.locator('#add-player').click()
             page.get_by_label('Имя игрока 2', exact=True).fill('Анна')

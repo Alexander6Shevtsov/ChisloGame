@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from validate_bank import validate, resolve_modes, resolve_explanations
+from validate_bank import validate, resolve_modes, resolve_explanations, resolve_editorial
 
 BANK = json.loads((ROOT / 'questions.json').read_text(encoding='utf-8'))
 NEW = {'id': f'q{len(BANK)+1:04d}', 'category':'Наука и измерения', 'question':'Какое число обозначено в тестовой карточке для проверки валидатора?', 'answer':42,'unit':'ед.', 'fact':'Это тестовая запись, не для публикации.', 'source':'Тест', 'sourceUrl':'https://example.com/fixture','verifiedAt':'2026-01-01','factKey':'validator-test-fixture', 'mode':'general'}
@@ -33,6 +33,39 @@ class BankTests(unittest.TestCase):
                 resolve_explanations(BANK, {BANK[0]['id']: changed})
         with self.assertRaises(ValueError):
             resolve_explanations(BANK, {'q999999': entry})
+    def test_editorial_preserves_bank_and_compatibility_ids(self):
+        editorial = json.loads((ROOT / 'question-editorial.json').read_text(encoding='utf-8'))
+        resolved = resolve_modes(BANK, json.loads((ROOT / 'question-modes.json').read_text(encoding='utf-8')))
+        original = copy.deepcopy(resolved)
+        result = resolve_editorial(resolved, editorial)
+        self.assertEqual(resolved, original)
+        self.assertEqual([record['id'] for record in result], [record['id'] for record in BANK])
+        self.assertEqual({record['id'] for record in result if record.get('excluded')}, set(editorial['excludedIds']))
+        for before, after in zip(original, result):
+            expected = dict(before, question=editorial['questionOverrides'].get(before['id'], before['question']))
+            if before['id'] in editorial['excludedIds']:
+                expected['excluded'] = True
+            self.assertEqual(after, expected)
+        self.assertGreaterEqual(sum(record['mode'] == 'kids' and not record.get('excluded') for record in result), 50)
+        validate(BANK)
+        validate(BANK + [NEW], BANK)
+
+    def test_editorial_rejects_invalid_entries(self):
+        resolved = resolve_modes(BANK, json.loads((ROOT / 'question-modes.json').read_text(encoding='utf-8')))
+        first, second = BANK[:2]
+        for bad in (
+            {'excludedIds': ['q999999'], 'questionOverrides': {}},
+            {'excludedIds': [first['id'], first['id']], 'questionOverrides': {}},
+            {'excludedIds': [], 'questionOverrides': {'q999999': 'Новый вопрос?'}},
+            {'excludedIds': [first['id']], 'questionOverrides': {first['id']: 'Новый вопрос?'}},
+            {'excludedIds': [], 'questionOverrides': {first['id']: second['question']}},
+            {'excludedIds': [], 'questionOverrides': {first['id']: ''}},
+            {'excludedIds': [], 'questionOverrides': {}, 'answer': 7},
+            {'excludedIds': [record['id'] for record in resolved if record['mode'] == 'kids'], 'questionOverrides': {}},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                resolve_editorial(resolved, bad)
+
     def test_future_fact_length(self):
         with self.assertRaises(ValueError):
             validate(BANK + [dict(NEW, fact='x'*251)], BANK)

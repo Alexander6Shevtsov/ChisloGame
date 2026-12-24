@@ -6,7 +6,10 @@ const directory = path.resolve(__dirname, '..');
 const original = fs.readFileSync(path.join(directory, 'game.js'), 'utf8');
 const records = JSON.parse(fs.readFileSync(path.join(directory, 'questions.json'), 'utf8'));
 const mapping = JSON.parse(fs.readFileSync(path.join(directory, 'question-modes.json'), 'utf8'));
-const bank = JSON.stringify(records.map(record => ({...record, mode: record.mode ?? mapping[record.id] ?? 'general'})));
+const editorial = JSON.parse(fs.readFileSync(path.join(directory, 'question-editorial.json'), 'utf8'));
+const excludedIds = new Set(editorial.excludedIds);
+const activeRecords = records.filter(record => !excludedIds.has(record.id));
+const bank = JSON.stringify(records.map(record => ({...record, mode: record.mode ?? mapping[record.id] ?? 'general', question: editorial.questionOverrides[record.id] ?? record.question, ...(excludedIds.has(record.id) ? {excluded:true} : {})})));
 const stored = new Map();
 const environment = vm.createContext({console, Intl, JSON, Math, Date, Map, Set, Number, String, Boolean, Array, document:{getElementById: identifier => identifier === 'question-data' ? {textContent:bank} : {}}, localStorage:{getItem:key=>stored.get(key)??null,setItem:(key,value)=>stored.set(key,value)}});
 // Skip the final DOM bootstrap; all actual game functions are retained.
@@ -50,7 +53,7 @@ assert.equal(nostalgic.session.mode, 'nostalgia');
 assert.equal(JSON.parse(evaluate('JSON.stringify(loadState())')).gameMode, 'nostalgia');
 evaluate(`state.session = null; state.gameMode = 'mixed'; state.roundChoice = 0; beginGame();`);
 assert.ok(getState().session.questionIds.every(identifier => !nostalgic.seenQuestionIds.includes(identifier)));
-assert.equal(getState().session.questionIds.length, records.length - nostalgic.seenQuestionIds.length);
+assert.equal(getState().session.questionIds.length, activeRecords.length - nostalgic.seenQuestionIds.length);
 const legacy = JSON.parse(payload);
 delete legacy.state.gameMode;
 delete legacy.state.session.mode;
@@ -61,14 +64,14 @@ invalid.state.session.mode = 'invalid';
 assert.throws(()=>evaluate(`validateBackup(${JSON.stringify(invalid)})`), /режим/);
 evaluate(`state = defaultState(); state.setupNames = ['Алекс','Анна']; state.gameMode = 'modern'; state.roundChoice = 30; beginGame();`);
 const modern = getState();
-assert.equal(modern.session.questionIds.length, Math.min(30, records.filter(record=>(record.mode ?? mapping[record.id]) === 'modern').length));
+assert.equal(modern.session.questionIds.length, Math.min(30, activeRecords.filter(record=>(record.mode ?? mapping[record.id]) === 'modern').length));
 assert.ok(modern.session.questionIds.every(identifier => (records.find(record=>record.id===identifier).mode ?? mapping[identifier]) === 'modern'));
 evaluate(`state.session = null; state.seenQuestionIds = questionBank.filter(question=>question.mode==='modern').map(question=>question.id); beginGame();`);
 assert.equal(getState().session, null);
 assert.ok(evaluate('remainingCount("mixed")') > 0);
 evaluate(`state = defaultState(); state.setupNames = ['Алекс','Анна']; state.gameMode = 'kids'; state.roundChoice = 0; beginGame();`);
 const family = getState();
-const familyRecords = records.filter(record => record.mode === 'kids');
+const familyRecords = activeRecords.filter(record => record.mode === 'kids');
 assert.ok(familyRecords.length >= 50);
 assert.equal(family.session.questionIds.length, familyRecords.length);
 assert.ok(family.session.questionIds.every(identifier => familyRecords.some(record => record.id === identifier)));
@@ -233,3 +236,35 @@ for (const withConfetti of [false,true]) {
   assert.ok(nodes.every(node=>node.disconnected));
 }
 console.log('OK: низкочастотный взрыв, плавный шум конфетти без тональных импульсов и очистка аудиоузлов');
+
+// All active pools exclude archived cards; legacy lookups and imports preserve their IDs.
+for (const mode of ['mixed','nostalgia','modern','kids']) {
+  evaluate(`state = defaultState(); state.setupNames = ['Алекс','Анна']; state.gameMode = '${mode}'; state.roundChoice = 0; beginGame();`);
+  const selection = getState().session.questionIds;
+  const expected = activeRecords.filter(record => mode === 'mixed' || (record.mode ?? mapping[record.id]) === mode).map(record=>record.id);
+  assert.deepEqual([...selection].sort(), [...expected].sort());
+  assert.equal(evaluate(`modeTotal('${mode}')`), expected.length);
+  assert.ok(selection.every(id=>!excludedIds.has(id)));
+}
+for (const [id, wording] of Object.entries(editorial.questionOverrides)) {
+  assert.equal(evaluate(`questionLookup.get('${id}').question`), wording);
+  assert.equal(evaluate(`questionLookup.get('${id}').answer`), records.find(record=>record.id===id).answer);
+}
+for (const id of excludedIds) {
+  const record = records.find(item=>item.id===id);
+  const oldMode = record.mode === 'kids' || record.mode === 'modern' ? record.mode : 'mixed';
+  evaluate(`state = defaultState(); state.setupNames = ['Алекс','Анна']; state.gameMode = '${oldMode}'; state.roundChoice = 10; beginGame();`);
+  // Reconstruct a save from before archival, with the archived card as the first round.
+  const legacySession = getState();
+  const replaced = legacySession.session.questionIds[0];
+  legacySession.session.questionIds[0] = id;
+  legacySession.seenQuestionIds = legacySession.seenQuestionIds.map(identifier=>identifier===replaced?id:identifier);
+  const archiveBackup = {format:'chislo-save',schema:1,state:legacySession};
+  assert.deepEqual(JSON.parse(evaluate(`JSON.stringify(validateBackup(${JSON.stringify(archiveBackup)}))`)),legacySession);
+  stored.set('chislo_guess_v2', JSON.stringify(legacySession));
+  assert.deepEqual(JSON.parse(evaluate('JSON.stringify(loadState())')),legacySession);
+  evaluate('state = loadState(); state.session.flipped = true; advanceRound(["player-1"],false);');
+  assert.equal(getState().session.players[0].points,1);
+  assert.equal(getState().session.position,1);
+}
+console.log('OK: редакторские исключения во всех режимах, исправленный текст, совместимость архивных ID и продолжение старых партий');

@@ -116,6 +116,40 @@ def resolve_modes(records, mapping):
     return [dict(record, mode=record.get('mode', mapping.get(record['id'], 'general'))) for record in records]
 
 
+def resolve_editorial(records, editorial):
+    """Apply owner-approved text overrides and archive flags without mutating the bank."""
+    if not isinstance(editorial, dict) or set(editorial) != {'excludedIds', 'questionOverrides'}:
+        raise ValueError('Некорректная редакторская разметка')
+    lookup = {record['id']: record for record in records}
+    excluded = editorial['excludedIds']
+    overrides = editorial['questionOverrides']
+    if (not isinstance(excluded, list) or any(not isinstance(identifier, str) or identifier not in lookup for identifier in excluded)
+            or len(excluded) != len(set(excluded))):
+        raise ValueError('Некорректные или повторяющиеся ID исключённых карточек')
+    if not isinstance(overrides, dict):
+        raise ValueError('Правки вопросов должны быть объектом JSON')
+    for identifier, question in overrides.items():
+        if (identifier not in lookup or identifier in excluded or not isinstance(question, str)
+                or not question.strip() or question != question.strip() or not re.search(r'[А-Яа-яЁё]', question)):
+            raise ValueError(f'{identifier}: некорректная редакторская правка')
+    resolved = [dict(record, question=overrides.get(record['id'], record['question']),
+                     **({'excluded': True} if record['id'] in excluded else {})) for record in records]
+    # Check effective wording against the entire bank, including archived originals.
+    originals = {normalize(record['question']): record['id'] for record in records}
+    effective = {}
+    for record in resolved:
+        question = normalize(record['question'])
+        identifier = record['id']
+        if (question in effective or (question in originals and originals[question] != identifier)):
+            raise ValueError(f'{identifier}: редакторская правка повторяет другой вопрос')
+        effective[question] = identifier
+    active = [record for record in resolved if not record.get('excluded')]
+    if not active or any(not any(record.get('mode') == mode for record in active)
+                         for mode in ('nostalgia', 'modern', 'kids')):
+        raise ValueError('Редакторская разметка не должна оставлять режим без вопросов')
+    return resolved
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--base', help='Git SHA предыдущей опубликованной версии')
@@ -127,8 +161,9 @@ def main():
         previous = json.loads(subprocess.check_output(['git', 'show', f'{arguments.base}:questions.json'], cwd=ROOT, text=True))
     records = json.loads((ROOT / 'questions.json').read_text(encoding='utf-8'))
     warnings = validate(records, previous)
-    resolve_modes(records, json.loads((ROOT / 'question-modes.json').read_text(encoding='utf-8')))
-    resolve_explanations(records, json.loads((ROOT / 'fact-explanations.json').read_text(encoding='utf-8')))
+    resolved = resolve_modes(records, json.loads((ROOT / 'question-modes.json').read_text(encoding='utf-8')))
+    resolved = resolve_explanations(resolved, json.loads((ROOT / 'fact-explanations.json').read_text(encoding='utf-8')))
+    resolve_editorial(resolved, json.loads((ROOT / 'question-editorial.json').read_text(encoding='utf-8')))
     for warning in warnings:
         print('REVIEW:', warning)
     print(f'OK: {len(records)} карточек, исходный банк сохранён. Похожих пар: {len(warnings)}. Проверка содержания источников выполняется отдельно.')

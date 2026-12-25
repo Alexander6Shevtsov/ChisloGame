@@ -4080,5 +4080,31 @@
     "verifiedAt": "2026-12-24",
     "factKey": "nabil-karam-model-car-collection-2016",
     "mode": "kids"
+  },
+  {
+    "id": "q0424",
+    "category": "Спорт и игры",
+    "question": "В 2014 году зрители Twitch управляли одним героем Pokémon Red командами из чата. Примерно за сколько суток им удалось вместе пройти игру?",
+    "answer": 16,
+    "unit": "суток",
+    "fact": "В управлении героем участвовало больше миллиона человек. Зрители отправили свыше 122 миллионов команд!",
+    "source": "Twitch Blog, 1 марта 2014 года",
+    "sourceUrl": "https://blog.twitch.tv/en/2014/03/01/tpp-victory-the-thundershock-heard-around-the-world-3128a5b1cdf5/",
+    "verifiedAt": "2026-12-25",
+    "factKey": "twitch-plays-pokemon-red-first-completion-days-2014",
+    "mode": "modern"
+  },
+  {
+    "id": "q0425",
+    "category": "История",
+    "question": "Сколько месяцев после введения новых рублей 1 января 1998 года в России ещё можно было расплачиваться старыми купюрами?",
+    "answer": 12,
+    "unit": "месяцев",
+    "fact": "Новый рубль заменил тысячу старых. В магазинах принимали даже советские монеты в 1, 2 и 3 копейки, отчеканенные до 1961 года.",
+    "source": "Банк России, годовой отчёт за 1998 год, с. 132",
+    "sourceUrl": "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf#page=132",
+    "verifiedAt": "2026-12-25",
+    "factKey": "russia-1998-ruble-redomination-parallel-circulation-months",
+    "mode": "nostalgia"
   }
 ]

@@ -4106,5 +4106,31 @@
     "verifiedAt": "2026-12-25",
     "factKey": "russia-1998-ruble-redomination-parallel-circulation-months",
     "mode": "nostalgia"
+  },
+  {
+    "id": "q0426",
+    "category": "Технологии",
+    "question": "Сколько русских букв и пробелов максимум помещалось в одном SMS на кнопочном телефоне, если писать кириллицей и не разбивать сообщение на части?",
+    "answer": 70,
+    "unit": "символов",
+    "fact": "Обычная латиница позволяла уместить до 160 символов. При оплате каждого отдельного SMS переписка транслитом могла обходиться дешевле.",
+    "source": "Twilio Docs — SMS character limit",
+    "sourceUrl": "https://www.twilio.com/docs/glossary/what-sms-character-limit",
+    "verifiedAt": "2026-12-26",
+    "factKey": "sms-single-segment-cyrillic-character-limit",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0427",
+    "category": "Животные",
+    "question": "Какое расстояние в километрах может преодолеть бабочка-монарх за осенний перелёт из Канады и севера США в Мексику? Назовите примерный максимум.",
+    "answer": 4800,
+    "unit": "км",
+    "fact": "Эти бабочки весят меньше канцелярской скрепки. Они находят место зимовки, хотя сами там ещё никогда не бывали.",
+    "source": "U.S. Fish & Wildlife Service",
+    "sourceUrl": "https://www.fws.gov/story/partnering-conserve-monarchs-across-north-america",
+    "verifiedAt": "2026-12-26",
+    "factKey": "eastern-monarch-butterfly-autumn-migration-distance-upper-km",
+    "mode": "kids"
   }
 ]

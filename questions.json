@@ -4132,5 +4132,44 @@
     "verifiedAt": "2026-12-26",
     "factKey": "eastern-monarch-butterfly-autumn-migration-distance-upper-km",
     "mode": "kids"
+  },
+  {
+    "id": "q0428",
+    "category": "Технологии",
+    "question": "Сколько светящихся дронов участвовало в рекордном шоу над рекой в китайском городе Чунцине 16 июня 2025 года?",
+    "answer": 11787,
+    "unit": "дронов",
+    "fact": "В небе появились прыгающие дельфины, гигантское дерево, горы и целый городской пейзаж. Светящиеся точки складывались в движущиеся картины.",
+    "source": "Guinness World Records, 28 июля 2025",
+    "sourceUrl": "https://www.guinnessworldrecords.com/news/2025/7/spectacular-light-show-featuring-11000-drones-creates-record-breaking-image-in-the-sky",
+    "verifiedAt": "2026-12-27",
+    "factKey": "chongqing-june-2025-drone-light-show-aircraft-count",
+    "mode": "modern"
+  },
+  {
+    "id": "q0429",
+    "category": "Еда и быт",
+    "question": "Сколько копеек стоил стакан газировки с сиропом в обычном советском автомате после денежной реформы 1961 года?",
+    "answer": 3,
+    "unit": "копейки",
+    "fact": "Чаще всего в автомате был один общий стеклянный стакан: после питья его ополаскивали струёй воды прямо в автомате. Зимой автоматы закрывали металлическими коробами.",
+    "source": "Павловский историко-краеведческий музей; Музей-заповедник Ю. А. Гагарина",
+    "sourceUrl": "https://pavikm.pavkult.ru/item/2254424",
+    "verifiedAt": "2026-12-27",
+    "factKey": "ussr-soda-vending-machine-syrup-price-post-1961-kopecks",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0430",
+    "category": "Животные",
+    "question": "До какого процента воды в теле североамериканской лесной лягушки может превратиться в лёд зимой, при этом лягушка выживает?",
+    "answer": 65,
+    "unit": "%",
+    "fact": "На время замерзания у неё останавливаются сердце и дыхание. Организм накапливает сахар, который помогает клеткам пережить холод, а после оттаивания лягушка возвращается к обычной жизни.",
+    "source": "Kenneth B. Storey, Janet M. Storey, Scientific American, декабрь 1990",
+    "sourceUrl": "https://www.bennington.edu/sites/default/files/sources/docs/Sherman_frozen%20and%20alive.pdf#page=1",
+    "verifiedAt": "2026-12-27",
+    "factKey": "north-american-wood-frog-survivable-frozen-body-water-percentage",
+    "mode": "kids"
   }
 ]

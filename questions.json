@@ -4171,5 +4171,44 @@
     "verifiedAt": "2026-12-27",
     "factKey": "north-american-wood-frog-survivable-frozen-body-water-percentage",
     "mode": "kids"
+  },
+  {
+    "id": "q0431",
+    "category": "Технологии",
+    "question": "Больше скольких миллионов километров проехали автомобили Google Street View с камерами к 15-летию сервиса в мае 2022 года?",
+    "answer": 16,
+    "unit": "млн км",
+    "fact": "С помощью Street View можно виртуально побывать не только на улицах, но и внутри Международной космической станции или под водой у Галапагосских островов.",
+    "source": "Google, 24 мая 2022",
+    "sourceUrl": "https://blog.google/intl/fr-fr/nouveautes-produits/explorez-obtenez-des-reponses/street-view-fete-ses-15-ans-et-devoile-des-images-inedites-des-invalides/?hl=en",
+    "verifiedAt": "2026-12-28",
+    "factKey": "google-street-view-car-mapped-distance-million-km-may-2022",
+    "mode": "modern"
+  },
+  {
+    "id": "q0432",
+    "category": "Еда и быт",
+    "question": "Какой груз в килограммах могла максимально выдержать советская капроновая авоська, по данным Национального музея Башкортостана?",
+    "answer": 70,
+    "unit": "кг",
+    "fact": "Сложенная сетка помещалась в кармане: её брали на случай, если по дороге попадётся дефицитный товар. Зимой в авоськах даже вывешивали продукты за окно вместо холодильника.",
+    "source": "Национальный музей Республики Башкортостан, 3 апреля 2026; Музей истории и ремёсел Советского района",
+    "sourceUrl": "https://museumrb.ru/proekty/istorija-odnogo-jeksponata/avoska/",
+    "verifiedAt": "2026-12-28",
+    "factKey": "soviet-nylon-avoska-maximum-load-kg-museum",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0433",
+    "category": "Животные",
+    "question": "До какой примерно скорости в километрах в час разгонялись кальмары в воздухе над океаном, по исследованию Университета Хоккайдо 2013 года?",
+    "answer": 40,
+    "unit": "км/ч",
+    "fact": "Кальмары выталкивают себя из воды мощной струёй, словно ракета. Уже в воздухе они расправляют плавники и щупальца, превращая их в подобие крыльев.",
+    "source": "Hokkaido University, Oceanic squid do fly, 2013",
+    "sourceUrl": "https://www.global.hokudai.ac.jp/blog/squid-can-fly-flight-behavior-of-the-squid-explained-for-the-first-time/",
+    "verifiedAt": "2026-12-28",
+    "factKey": "oceanic-flying-squid-air-speed-kmh-2013-study-upper",
+    "mode": "kids"
   }
 ]

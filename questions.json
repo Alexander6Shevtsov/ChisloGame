@@ -4210,5 +4210,44 @@
     "verifiedAt": "2026-12-28",
     "factKey": "oceanic-flying-squid-air-speed-kmh-2013-study-upper",
     "mode": "kids"
+  },
+  {
+    "id": "q0434",
+    "category": "Технологии",
+    "question": "Из скольких тонн добытой горной породы обычно получают столько же золота и меди, сколько из тонны разобранных компонентов iPhone, по оценке Apple 2022 года?",
+    "answer": 2000,
+    "unit": "тонн",
+    "fact": "Для переработки смартфонов Apple использует специальных роботов. Например, робот Dave разбирает вибромоторы, чтобы извлечь редкоземельные магниты, вольфрам и сталь.",
+    "source": "Apple, 19 апреля 2022",
+    "sourceUrl": "https://www.apple.com/newsroom/2022/04/apple-expands-the-use-of-recycled-materials-across-its-products/",
+    "verifiedAt": "2026-12-29",
+    "factKey": "apple-recycled-iphone-components-gold-copper-mined-rock-equivalent-tonnes-2022",
+    "mode": "modern"
+  },
+  {
+    "id": "q0435",
+    "category": "Технологии",
+    "question": "Сколько установочных дискет было в комплекте Windows 95 на носителях повышенной ёмкости, описанном разработчиком Microsoft Рэймондом Ченом?",
+    "answer": 13,
+    "unit": "дискет",
+    "fact": "Специальный формат дискет DMF позволял экономить на производстве и доставке. То, что такие дискеты было трудно копировать, оказалось побочным эффектом, а не задумкой защиты от копирования.",
+    "source": "Raymond Chen, Microsoft DevBlogs, 19 августа 2005",
+    "sourceUrl": "https://devblogs.microsoft.com/oldnewthing/20050819-10/?p=34513/",
+    "verifiedAt": "2026-12-29",
+    "factKey": "windows-95-dmf-installation-floppy-disk-count",
+    "mode": "nostalgia"
+  },
+  {
+    "id": "q0436",
+    "category": "Космос",
+    "question": "Какой процент воды удалось повторно использовать системе очистки американского сегмента МКС во время испытаний, о которых NASA сообщило в июне 2023 года?",
+    "answer": 98,
+    "unit": "%",
+    "fact": "На космической станции собирают даже влагу из дыхания и пота космонавтов, а также извлекают воду из мочи. После многоступенчатой очистки и проверки она снова пригодна для питья.",
+    "source": "NASA, 20 июня 2023; NASA’s 2023 Space Station Achievements",
+    "sourceUrl": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+    "verifiedAt": "2026-12-29",
+    "factKey": "iss-us-segment-total-water-recovery-demonstration-percentage-june-2023",
+    "mode": "kids"
   }
 ]

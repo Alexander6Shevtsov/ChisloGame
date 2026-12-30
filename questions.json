@@ -4249,5 +4249,18 @@
     "verifiedAt": "2026-12-29",
     "factKey": "iss-us-segment-total-water-recovery-demonstration-percentage-june-2023",
     "mode": "kids"
+  },
+  {
+    "id": "q0437",
+    "category": "Спорт и игры",
+    "question": "До какой примерно скорости в километрах в час разогналась полноразмерная машина Bugatti Chiron, собранная из LEGO Technic и испытанная в 2018 году?",
+    "answer": 20,
+    "unit": "км/ч",
+    "fact": "Машину весом полторы тонны собрали без клея. В движение её приводили 2304 маленьких моторчика LEGO, а спидометр тоже был сделан из деталей конструктора.",
+    "source": "LEGO Group, 30 августа 2018",
+    "sourceUrl": "https://www.lego.com/en-gb/aboutus/news/2019/october/technic-bugatti-chiron-build-for-real",
+    "verifiedAt": "2026-12-30",
+    "factKey": "lego-life-size-bugatti-chiron-2018-test-drive-speed-kmh",
+    "mode": "kids"
   }
 ]
